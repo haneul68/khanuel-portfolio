@@ -15,6 +15,8 @@
 .focus-projects a>span:nth-child(2){min-width:0;flex:1}
 .focus-projects .focus-number{font-size:.75rem;color:#d8bd85}
 .focus-projects b{display:block;font-size:.9375rem;line-height:1.5}
+.focus-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 9px}
+.focus-platform{display:inline-block;flex:0 0 auto;padding:1px 6px;border:1px solid #4b6b80;color:#abcbdc;font:500 .6875rem/1.7 var(--ui-font);white-space:nowrap}
 .focus-projects small{display:block;margin-top:6px;font-size:.75rem;line-height:1.65;color:#9bb8cc;word-break:keep-all}
 .focus-github{display:inline-flex;margin-top:15px;color:#b9d8e9;font-size:.8125rem;padding:5px 0}
 .technical-evidence{color:#c4d8e7}
