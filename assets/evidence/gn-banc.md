@@ -26,7 +26,7 @@ Assets/Scripts/UI/UI_OffLine.cs L39–L58
 원문 SHA256: 5722e404ee730afc844b09efc69c90c35cb60ab91a6e15aa26c91147ad2db89d
 비공개 저장소에서 본인 작성 부분만 발췌. 전체 저장소 공개를 의미하지 않습니다.
 ```csharp
-    private void Offline_Money_Count() 
+    private void Offline_Money_Count()
     {
         offline_Money = (Utiles.Data.stageData.MONEY() * Utiles.Offline_Time_Check() / Reward_Time);
         money_Text.text = StringMethod.ToCurrencyString(offline_Money);
@@ -37,13 +37,13 @@ Assets/Scripts/UI/UI_OffLine.cs L39–L58
         Exp_Text.text = StringMethod.ToCurrencyString(offline_Exp);
     }
 
-    private void Time_Text_Check() 
+    private void Time_Text_Check()
     {
         TimeSpan time = TimeSpan.FromSeconds(Utiles.Offline_Time_Check());
         time_Text.text = string.Format("{0:00}시간 {1:00}분 {2:00}초", (int)time.Hours, (int)time.Minutes, (int)time.Seconds);
     }
 
-    private void Offline_Item_Check() 
+    private void Offline_Item_Check()
     {
         int value = (int)Utiles.Offline_Time_Check()/ Reward_Time;
 ```
@@ -53,18 +53,18 @@ Assets/Scripts/Manager/PoolManager.cs L24–L46
 원문 SHA256: 85c780300dd2c60c92c17542bd7f884b5d88ec941517af4277d9d17d8f413400
 비공개 저장소에서 본인 작성 부분만 발췌. 전체 저장소 공개를 의미하지 않습니다.
 ```csharp
-    public GameObject Get(Action<GameObject> action = null) 
+    public GameObject Get(Action<GameObject> action = null)
     {
-        GameObject obj = pool.Dequeue(); // 처음 들어온 오브젝트를 내보냄 
+        GameObject obj = pool.Dequeue(); // 처음 들어온 오브젝트를 내보냄
         obj.SetActive(true);
-        if (action != null) 
-        { 
+        if (action != null)
+        {
             action?.Invoke(obj);
         }
         return obj;
     }
     public void Return(GameObject obj, Action<GameObject> action = null)
-    { 
+    {
         pool.Enqueue(obj);
         obj.transform.parent = perentTransform;
         obj.SetActive(false);
