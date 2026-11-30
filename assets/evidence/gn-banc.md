@@ -20,10 +20,11 @@
 ## 구현 기준
 반복해서 사용하는 전투 오브젝트는 PoolManager에서 꺼내고 반환하도록 구성했습니다. 저장은 DATA·CHARACTER·ITEM으로 나눠 각 데이터의 비동기 요청을 처리합니다.
 
-## 코드 증빙
+## 구현 코드
 ### UI_OffLine.cs
+오프라인 경과 시간에 따른 재화·경험치 계산과 시간 표시
+
 Assets/Scripts/UI/UI_OffLine.cs L39–L58
-본인 작성 부분 발췌
 
 ```csharp
     private void Offline_Money_Count()
@@ -49,8 +50,9 @@ Assets/Scripts/UI/UI_OffLine.cs L39–L58
 ```
 
 ### PoolManager.cs
+대기 중인 오브젝트 재사용과 사용이 끝난 오브젝트 반환
+
 Assets/Scripts/Manager/PoolManager.cs L24–L46
-본인 작성 부분 발췌
 
 ```csharp
     public GameObject Get(Action<GameObject> action = null)

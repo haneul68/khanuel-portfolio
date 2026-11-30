@@ -3,7 +3,7 @@
 커밋 887072c1ae230e739c5f4395c99e894916064fa6
 
 ## 담당 범위
-플레이어 조작·공통 전투 구조·어쌔신과 브루트 전투·라운드 진행. 마법사 고유 스킬은 담당 범위에서 제외합니다.
+플레이어 조작, 공통 전투 구조, 어쌔신·브루트 전투 기능과 라운드 진행을 담당했습니다.
 
 ## 설계 과제
 멀티플레이에서는 입력을 받는 클라이언트와 공격·피해 결과를 결정하는 주체를 나눠야 합니다. 플레이어 입력부터 공격 판정과 HP 반영까지 권한에 따라 처리하도록 구성했습니다.
@@ -20,10 +20,12 @@
 ## 구현 기준
 공격 인덱스와 HP처럼 유지해야 하는 값은 Networked 속성으로 복제하고, 공격 애니메이션처럼 발생 시 전달할 연출은 RPC로 구분했습니다. CharacterActionLock은 행동별 잠금 횟수를 관리해 현재 행동에 따른 입력 제한을 처리합니다.
 
-## 코드 증빙
+## 구현 코드
 ### NetworkThirdPersonController.cs
+플레이어 상태에 따른 공격 입력 제한과 StateAuthority의 공격 처리
+
 Assets/02.Scripts/Character/NetworkThirdPersonController.cs L628–L659
-[커밋 원문](https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/NetworkThirdPersonController.cs#L628-L659)
+[코드 원문](https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/NetworkThirdPersonController.cs#L628-L659)
 
 ```csharp
     private void Attack(NetworkInputData input)
@@ -61,8 +63,10 @@ Assets/02.Scripts/Character/NetworkThirdPersonController.cs L628–L659
 ```
 
 ### PlayerCharacter.cs
+같은 팀 공격 제외, 피해 감소율 적용, HP 갱신과 사망 처리
+
 Assets/02.Scripts/Character/PlayerCharacter.cs L239–L280
-[커밋 원문](https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/PlayerCharacter.cs#L239-L280)
+[코드 원문](https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/PlayerCharacter.cs#L239-L280)
 
 ```csharp
     public void TakeDamage(int damage, IAttacker attacker)
@@ -110,4 +114,4 @@ Assets/02.Scripts/Character/PlayerCharacter.cs L239–L280
 ```
 
 ## 구조와 적용 범위
-담당한 플레이어 조작·공통 전투 구조와 어쌔신·브루트의 전투 기능을 중심으로 코드를 제시했습니다. 마법사 고유 스킬은 팀원의 담당 기능입니다.
+플레이어의 사망·궁극기 사용·대쉬 상태에 따라 공격 입력을 제한하고, 피해 처리에서는 같은 팀의 공격을 제외한 뒤 피해 감소율과 HP를 반영합니다.

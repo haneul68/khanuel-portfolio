@@ -20,10 +20,12 @@ Boss_AI_Controller가 페이즈·패턴 데이터에 따라 실행 순서를 정
 ## 구현 기준
 Factory에서 스킬 정의를 찾아 실행 객체를 생성하므로 패턴 진행 코드와 개별 스킬 동작을 분리할 수 있습니다. 스킬 종류별 생성 지점은 Factory에 모았습니다.
 
-## 코드 증빙
+## 구현 코드
 ### Boss_AI_Controller.cs
+스킬 실행과 대기 시간을 연결하는 보스 패턴 순환
+
 Assets/01.Scripts/Boss/Boss_AI_Controller.cs L109–L145
-[커밋 원문](https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Boss/Boss_AI_Controller.cs#L109-L145)
+[코드 원문](https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Boss/Boss_AI_Controller.cs#L109-L145)
 
 ```csharp
     private IEnumerator Pattern_Loop()
@@ -66,8 +68,10 @@ Assets/01.Scripts/Boss/Boss_AI_Controller.cs L109–L145
 ```
 
 ### Boss_Skill_Factory.cs
+스킬 종류에 맞는 정의를 찾아 실행 객체 생성
+
 Assets/01.Scripts/Skill/Boss_Skill/Boss_Skill_Factory.cs L83–L94
-[커밋 원문](https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Skill/Boss_Skill/Boss_Skill_Factory.cs#L83-L94)
+[코드 원문](https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Skill/Boss_Skill/Boss_Skill_Factory.cs#L83-L94)
 
 ```csharp
     public Skill_Runtime Create_Boss_Skill(Boss_Skill_Type boss_Skill_Type)

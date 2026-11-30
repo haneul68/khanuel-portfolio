@@ -20,10 +20,11 @@ Player_Status_Controller_RB는 Stunned·Immobilized·Ragdoll 등 비트 플래�
 ## 구현 기준
 감옥과 플레이어의 연결은 IJailable 인터페이스로 구성했습니다. 감옥 측에서 수감·해제를 요청하면 플레이어 컴포넌트가 위치와 수감 상태를 반영하도록 역할을 나눴습니다.
 
-## 코드 증빙
+## 구현 코드
 ### Player_Status_Controller_RB.cs
+상태 플래그에 따른 이동·점프·상호작용·아이템 사용 제한
+
 Assets/02.Scripts/KHN/01.Scripts/Player/RB_Test_Code/Player_Status_Controller_RB.cs L53–L75
-본인 작성 부분 발췌
 
 ```csharp
     public bool CanMove()
@@ -52,8 +53,9 @@ Assets/02.Scripts/KHN/01.Scripts/Player/RB_Test_Code/Player_Status_Controller_RB
 ```
 
 ### Player_Jailable_RB.cs
+권한과 중복 요청을 검사하는 수감·해제 처리
+
 Assets/02.Scripts/KHN/01.Scripts/Player/RG_Test_Code/Player_Jailable_RB.cs L134–L173
-본인 작성 부분 발췌
 
 ```csharp
     public void EnterJail(int jailId)
