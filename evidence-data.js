@@ -21,9 +21,9 @@ const PORTFOLIO_EVIDENCE = {
           "name": "NetworkThirdPersonController.cs",
           "path": "Assets/02.Scripts/Character/NetworkThirdPersonController.cs",
           "start": 628,
-          "end": 659,
+          "end": 656,
           "sha256": "5d6fdb0db6954e77131846a17d3bd76ba1037b02f6512e4920234c04ee9a2cc3",
-          "text": "    private void Attack(NetworkInputData input)\n    {\n        if (_playerCharacter != null &&\n            _playerCharacter.IsDead)\n        {\n            return;\n        }\n        if (_playerCharacter != null && _playerCharacter.IsUsingUltimate)\n        {\n            return;\n        }\n\n\n        if (!input.Attack)\n            return;\n\n        if (_playerCharacter.IsDashing)\n            return;\n\n        if (HasStateAuthority)\n        {\n            _combat?.AttackInput();\n        }\n    }\n\n    private void PlayAttackAnimation()\n    {\n        _animator.SetTrigger(_animIDAttack);\n    }\n\n    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]\n    private void RPC_PlayAttackAnimation()",
+          "text": "    private void Attack(NetworkInputData input)\n    {\n        if (_playerCharacter != null &&\n            _playerCharacter.IsDead)\n        {\n            return;\n        }\n        if (_playerCharacter != null && _playerCharacter.IsUsingUltimate)\n        {\n            return;\n        }\n\n\n        if (!input.Attack)\n            return;\n\n        if (_playerCharacter.IsDashing)\n            return;\n\n        if (HasStateAuthority)\n        {\n            _combat?.AttackInput();\n        }\n    }\n\n    private void PlayAttackAnimation()\n    {\n        _animator.SetTrigger(_animIDAttack);\n    }",
           "url": "https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/NetworkThirdPersonController.cs#L628-L659",
           "lastAuthor": "haneul68",
           "description": "플레이어 상태에 따른 공격 입력 제한과 StateAuthority의 공격 처리"
@@ -32,9 +32,9 @@ const PORTFOLIO_EVIDENCE = {
           "name": "PlayerCharacter.cs",
           "path": "Assets/02.Scripts/Character/PlayerCharacter.cs",
           "start": 239,
-          "end": 280,
+          "end": 277,
           "sha256": "951864d2ddf9abf152973994f25b0809a24e99475f0177539d3cb49b45e40537",
-          "text": "    public void TakeDamage(int damage, IAttacker attacker)\n    {\n        if (!HasStateAuthority)\n            return;\n\n        PlayerCharacter attackerPlayer = attacker?.GetAttacker()?.GetComponent<PlayerCharacter>();\n\n        if (attackerPlayer != null)\n        {\n            if (attackerPlayer.Team == Team)\n            {\n                return;\n            }\n        }\n\n        _stealth?.ExitStealth();\n\n        DelayManaRegen();\n\n        _lastAttacker = attacker;\n\n        float finalDamage = damage;\n\n        if (DamageReductionPercent > 0f)\n        {\n            finalDamage *= (1f - DamageReductionPercent * 0.01f);\n        }\n\n        CurrentHP = Mathf.Max(0,CurrentHP - Mathf.RoundToInt(finalDamage));\n\n        RPC_PlayDamageVignette();\n\n        NotifyEnemyHUD(attacker);\n\n        if (CurrentHP <= 0)\n        {\n            Die();\n        }\n    }\n\n    private void NotifyEnemyHUD(IAttacker attacker)\n    {",
+          "text": "    public void TakeDamage(int damage, IAttacker attacker)\n    {\n        if (!HasStateAuthority)\n            return;\n\n        PlayerCharacter attackerPlayer = attacker?.GetAttacker()?.GetComponent<PlayerCharacter>();\n\n        if (attackerPlayer != null)\n        {\n            if (attackerPlayer.Team == Team)\n            {\n                return;\n            }\n        }\n\n        _stealth?.ExitStealth();\n\n        DelayManaRegen();\n\n        _lastAttacker = attacker;\n\n        float finalDamage = damage;\n\n        if (DamageReductionPercent > 0f)\n        {\n            finalDamage *= (1f - DamageReductionPercent * 0.01f);\n        }\n\n        CurrentHP = Mathf.Max(0,CurrentHP - Mathf.RoundToInt(finalDamage));\n\n        RPC_PlayDamageVignette();\n\n        NotifyEnemyHUD(attacker);\n\n        if (CurrentHP <= 0)\n        {\n            Die();\n        }\n    }",
           "url": "https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/PlayerCharacter.cs#L239-L280",
           "lastAuthor": "haneul68",
           "description": "같은 팀 공격 제외, 피해 감소율 적용, HP 갱신과 사망 처리"
@@ -74,9 +74,9 @@ const PORTFOLIO_EVIDENCE = {
           "name": "Player_Status_Controller_RB.cs",
           "path": "Assets/02.Scripts/KHN/01.Scripts/Player/RB_Test_Code/Player_Status_Controller_RB.cs",
           "start": 53,
-          "end": 75,
+          "end": 71,
           "sha256": "dee502ee992badf003e6066cb819219849f6cc34cbc887172b59ec7dc82603ea",
-          "text": "    public bool CanMove()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll);\n    }\n\n    public bool CanJump()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll);\n    }\n\n    public bool CanInteract()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll | StatusFlags.Hanging);\n    }\n\n    public bool CanUseItem()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll | StatusFlags.Hanging | StatusFlags.Grabbing);\n    }\n\n    public void AddStatus(StatusFlags statusFlags)\n    {\n        if (!CanChangeStatus() || statusFlags == StatusFlags.None)",
+          "text": "    public bool CanMove()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll);\n    }\n\n    public bool CanJump()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll);\n    }\n\n    public bool CanInteract()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll | StatusFlags.Hanging);\n    }\n\n    public bool CanUseItem()\n    {\n        return HasNoBlockingStatus(StatusFlags.Stunned | StatusFlags.Immobilized | StatusFlags.Ragdoll | StatusFlags.Hanging | StatusFlags.Grabbing);\n    }",
           "url": "",
           "lastAuthor": "haneul68",
           "description": "상태 플래그에 따른 이동·점프·상호작용·아이템 사용 제한"
@@ -85,12 +85,21 @@ const PORTFOLIO_EVIDENCE = {
           "name": "Player_Jailable_RB.cs",
           "path": "Assets/02.Scripts/KHN/01.Scripts/Player/RG_Test_Code/Player_Jailable_RB.cs",
           "start": 134,
-          "end": 173,
+          "end": 168,
           "sha256": "ab7a2edbea72ca1f275eda3d3ab94e67407a475448eba687cec8a42c652880db",
-          "text": "    public void EnterJail(int jailId)\n    {\n        // 감옥의 서버 판정을 통과한 호출만 반영한다. 클라이언트가 직접 입감시킬 수 없다.\n        if (!CanChangeJailState() || jailId < 0 || NetworkedIsJailed)\n        {\n            return;\n        }\n\n        CacheReferences();\n        if (!TryFindJailPose(jailId, out Vector3 position, out Quaternion rotation))\n        {\n            return;\n        }\n\n        ApplyEnterJail(jailId, position, rotation);\n    }\n\n    /// <summary>\n    /// 사용: 감옥에서 플레이어를 해제한다.\n    /// 반환: 없음.\n    /// </summary>\n    public void ExitJail()\n    {\n        CacheReferences();\n\n        // 구조·탈옥 성공 판정은 서버의 Jail이 소유한다. 중복 해제도 무시한다.\n        if (!CanChangeJailState() || !NetworkedIsJailed || isExitingJail)\n        {\n            return;\n        }\n\n        isExitingJail = true;\n\n        ApplyExitJail();\n    }\n\n    /// <summary>\n    /// 사용: 현재 감옥에 있는지 확인한다.\n    /// 반환: 감옥 상태이면 true를 반환한다.\n    /// </summary>",
+          "text": "    public void EnterJail(int jailId)\n    {\n        // 감옥의 서버 판정을 통과한 호출만 반영한다. 클라이언트가 직접 입감시킬 수 없다.\n        if (!CanChangeJailState() || jailId < 0 || NetworkedIsJailed)\n        {\n            return;\n        }\n\n        CacheReferences();\n        if (!TryFindJailPose(jailId, out Vector3 position, out Quaternion rotation))\n        {\n            return;\n        }\n\n        ApplyEnterJail(jailId, position, rotation);\n    }\n\n    /// <summary>\n    /// 사용: 감옥에서 플레이어를 해제한다.\n    /// 반환: 없음.\n    /// </summary>\n    public void ExitJail()\n    {\n        CacheReferences();\n\n        // 구조·탈옥 성공 판정은 서버의 Jail이 소유한다. 중복 해제도 무시한다.\n        if (!CanChangeJailState() || !NetworkedIsJailed || isExitingJail)\n        {\n            return;\n        }\n\n        isExitingJail = true;\n\n        ApplyExitJail();\n    }",
           "url": "",
           "lastAuthor": "haneul68",
           "description": "권한과 중복 요청을 검사하는 수감·해제 처리"
+        },
+        {
+          "name": "HideAndSeek_Player_RB.Collision.cs",
+          "path": "Assets/02.Scripts/KHN/01.Scripts/Hide_Player/HideAndSeek_Player_RB.Collision.cs",
+          "start": 241,
+          "end": 266,
+          "text": "    private bool TryResolveSafeTransitionRootPosition(\n        Vector3 desiredRootPosition,\n        out Vector3 safeRootPosition)\n    {\n        if (movement.TryResolveSafeStandingPositionForPropReveal(\n                desiredRootPosition,\n                propTransitionMaximumRelocationDistance,\n                out safeRootPosition)\n            && IsSafeTransitionRootPosition(safeRootPosition))\n        {\n            return true;\n        }\n\n        if (movement.TryGetLastSafeStandingPositionNear(\n                desiredRootPosition,\n                out Vector3 lastSafeRootPosition)\n            && TryResolveAndValidateSafeTransitionCandidate(\n                lastSafeRootPosition,\n                out safeRootPosition))\n        {\n            return true;\n        }\n\n        safeRootPosition = default;\n        return false;\n    }",
+          "description": "사물 해제 시 안전 위치 탐색과 후보 검증",
+          "lastAuthor": "haneul68"
         }
       ],
       "transitions": [
@@ -154,9 +163,9 @@ const PORTFOLIO_EVIDENCE = {
           "name": "PoolManager.cs",
           "path": "Assets/Scripts/Manager/PoolManager.cs",
           "start": 24,
-          "end": 46,
+          "end": 43,
           "sha256": "85c780300dd2c60c92c17542bd7f884b5d88ec941517af4277d9d17d8f413400",
-          "text": "    public GameObject Get(Action<GameObject> action = null) \n    {\n        GameObject obj = pool.Dequeue(); // 처음 들어온 오브젝트를 내보냄 \n        obj.SetActive(true);\n        if (action != null) \n        { \n            action?.Invoke(obj);\n        }\n        return obj;\n    }\n    public void Return(GameObject obj, Action<GameObject> action = null)\n    { \n        pool.Enqueue(obj);\n        obj.transform.parent = perentTransform;\n        obj.SetActive(false);\n        if (action != null)\n        {\n            action?.Invoke(obj);\n        }\n    }\n}\n\npublic class PoolManager // Pooling_OBJ, Add_Pool, Add_Queue",
+          "text": "    public GameObject Get(Action<GameObject> action = null) \n    {\n        GameObject obj = pool.Dequeue(); // 처음 들어온 오브젝트를 내보냄 \n        obj.SetActive(true);\n        if (action != null) \n        { \n            action?.Invoke(obj);\n        }\n        return obj;\n    }\n    public void Return(GameObject obj, Action<GameObject> action = null)\n    { \n        pool.Enqueue(obj);\n        obj.transform.parent = perentTransform;\n        obj.SetActive(false);\n        if (action != null)\n        {\n            action?.Invoke(obj);\n        }\n    }",
           "url": "",
           "lastAuthor": "haneul68",
           "description": "대기 중인 오브젝트 재사용과 사용이 끝난 오브젝트 반환"
@@ -192,9 +201,9 @@ const PORTFOLIO_EVIDENCE = {
           "name": "Boss_AI_Controller.cs",
           "path": "Assets/01.Scripts/Boss/Boss_AI_Controller.cs",
           "start": 109,
-          "end": 145,
+          "end": 140,
           "sha256": "0fd76d2dc1f9f1d7267a493a627b40457d4f67d96faf99eb22d1d1467af328c0",
-          "text": "    private IEnumerator Pattern_Loop()\n    {\n        Boss_Phase phase = phases[current_Phase_Index];\n\n        while (true)\n        {\n            Boss_Pattern pattern = phase.patterns[current_Pattern_Index];\n\n            Skill_Runtime skill = skill_factory.Create_Boss_Skill(pattern.skill_Data.boss_Skill_Type);\n\n            if (boss_Combat_Ani_Controller) \n            {\n                skill.On_Skill_Execute += boss_Combat_Ani_Controller.Handle_Attack;\n            }\n\n            yield return StartCoroutine(skill.Execute_Coroutine(gameObject));\n\n            if (boss_Combat_Ani_Controller)\n            {\n                skill.On_Skill_Execute -= boss_Combat_Ani_Controller.Handle_Attack;\n            }\n\n            Debug.Log(\"Idle_Start\");\n            yield return new WaitForSeconds(pattern.idle_Time);\n            Debug.Log(\"Idle_End\");\n\n            current_Pattern_Index++;\n\n            if (current_Pattern_Index >= phase.patterns.Length)\n                current_Pattern_Index = 0;\n        }\n    }\n\n    private void OnDeath()\n    {\n        if (health_manager == null) return;\n        Debug.Log(\"[Boss] : OnDeath\");",
+          "text": "    private IEnumerator Pattern_Loop()\n    {\n        Boss_Phase phase = phases[current_Phase_Index];\n\n        while (true)\n        {\n            Boss_Pattern pattern = phase.patterns[current_Pattern_Index];\n\n            Skill_Runtime skill = skill_factory.Create_Boss_Skill(pattern.skill_Data.boss_Skill_Type);\n\n            if (boss_Combat_Ani_Controller) \n            {\n                skill.On_Skill_Execute += boss_Combat_Ani_Controller.Handle_Attack;\n            }\n\n            yield return StartCoroutine(skill.Execute_Coroutine(gameObject));\n\n            if (boss_Combat_Ani_Controller)\n            {\n                skill.On_Skill_Execute -= boss_Combat_Ani_Controller.Handle_Attack;\n            }\n\n            Debug.Log(\"Idle_Start\");\n            yield return new WaitForSeconds(pattern.idle_Time);\n            Debug.Log(\"Idle_End\");\n\n            current_Pattern_Index++;\n\n            if (current_Pattern_Index >= phase.patterns.Length)\n                current_Pattern_Index = 0;\n        }\n    }",
           "url": "https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Boss/Boss_AI_Controller.cs#L109-L145",
           "lastAuthor": "haneul68",
           "description": "스킬 실행과 대기 시간을 연결하는 보스 패턴 순환"

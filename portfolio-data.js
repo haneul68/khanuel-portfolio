@@ -3,7 +3,7 @@ const DEFAULT_DATA = {
   "hello": "안녕하세요, 김하늘입니다.",
   "name": "KIM HANEUL",
   "role": "Unity Client Developer",
-  "desc": "Photon Fusion을 활용한 멀티플레이 전투·상태 동기화와 Android 방치형 RPG의 성장·저장 흐름을 구현했습니다. 대표 프로젝트의 담당 기능과 코드 증빙을 확인해 주세요.",
+  "desc": "Unity/C#으로 플레이어 전투 시스템과 게임플레이 흐름을 구현해 왔습니다. Photon Fusion 멀티플레이와 모바일 RPG 개발 경험을 보유하고 있습니다.",
   "profileAvatar": "assets/profile-portrait.jpg",
   "profileLocation": "Asia/Seoul",
   "profileLanguages": [
@@ -263,28 +263,22 @@ const DEFAULT_DATA = {
               "media": "assets/project-cops-catch-jail.webp",
               "title": "기절 → 호송 → 수감으로 이어지는 플레이",
               "text": ""
-            },
-            {
-              "kind": "text",
-              "title": "내가 맡은 구현",
-              "text": "플레이어의 기절·이동 제한 상태와 래그돌 시스템을 연결하고, 잡기·호송 및 감옥 수감·구출 상호작용을 구현했습니다. 상태가 바뀔 때 조작을 허용하거나 막는 기준도 함께 다뤘습니다."
-            },
-            {
-              "kind": "text",
-              "title": "해결해야 했던 상태 충돌",
-              "text": "기절 시간만 보고 이동을 다시 허용하면 래그돌이 남아 있거나 경찰에게 잡힌 상태와 충돌할 수 있습니다. 기절 해제와 호송·수감 해제를 같은 복구 조건으로 처리하지 않도록 전환 기준을 나눴습니다."
-            },
-            {
-              "kind": "text",
-              "title": "적용한 방법",
-              "text": "Player_Status_Controller_RB는 Stunned·Immobilized·Ragdoll 등 효과 플래그로 이동·점프·상호작용 허용 여부를 판단합니다. 호송 대상 참조와 수감 여부는 별도 컴포넌트에서 관리하며, Player_Jailable_RB는 IJailable 호출을 통해 수감·해제와 플레이어 복구를 연결합니다."
-            },
-            {
-              "kind": "text",
-              "title": "구현 결과",
-              "text": "기절 효과가 해제되는 시점과 호송·수감에서 풀리는 시점을 구분했습니다. 감옥 상호작용에서는 플레이어 역할과 현재 상태를 검사하고, 수감 처리 시 잡기 연결을 해제하도록 이어 붙였습니다. 복구 조건을 상태별로 추적할 수 있는 구조입니다."
             }
-          ]
+          ],
+          "technical": {
+            "projectId": "cops-catch",
+            "problem": "기절·래그돌과 잡기·호송·수감이 겹치는 플레이어 상호작용을 구현했습니다. 기절 시간이 끝나더라도 아직 호송되거나 수감된 플레이어의 조작까지 함께 복구되지 않도록 해야 했습니다.",
+            "cause": "기절의 지속 시간과 호송 대상 연결, 수감 여부는 서로 다른 조건입니다. 하나의 종료 신호로 이동·아이템 사용과 상호작용 관계를 모두 초기화하면 남아 있는 제한을 잃을 수 있습니다.",
+            "solution": "Player_Status_Controller_RB에서 Stunned·Immobilized·Ragdoll 등의 비트 플래그로 이동·점프·상호작용·아이템 사용 가능 여부를 판단했습니다. 호송 대상은 잡기 컴포넌트, 수감 여부와 감옥 식별자는 Player_Jailable_RB가 관리하도록 나눴습니다. IJailable을 통해 감옥의 판정과 플레이어 수감·해제를 연결했습니다.",
+            "alternatives": "각 기능이 직접 이동을 다시 켜는 방식 대신, 현재 남아 있는 효과 플래그를 공통 검사하도록 구성했습니다. 수감·해제는 권한 검사와 현재 수감 여부를 확인하고, 중복 수감이나 해제 중 재호출은 반환하도록 했습니다.",
+            "codes": [
+              "Player_Status_Controller_RB.cs",
+              "Player_Jailable_RB.cs"
+            ],
+            "transitions": true,
+            "verification": "코드 확인: CanMove·CanJump는 Stunned·Immobilized·Ragdoll을 검사하고, 상호작용과 아이템 사용에는 Hanging·Grabbing 조건을 추가합니다. EnterJail·ExitJail은 권한·수감 여부·중복 호출을 검사한 뒤 상태를 반영합니다. 위 시연에서는 기절에서 호송·수감으로 이어지는 플레이를 볼 수 있습니다.",
+            "limits": "효과 플래그와 호송·수감 관계를 분리한 만큼, 해제 시 두 컴포넌트의 정리 순서가 중요합니다. 수감 중 이동 허용 여부는 allowMoveWhileJailed 설정으로 제어하며, 잡기 연결 해제와 위치 복구는 각 상호작용의 종료 경로에서 처리합니다."
+          }
         },
         {
           "type": "showcase",
@@ -297,38 +291,20 @@ const DEFAULT_DATA = {
               "media": "assets/project-cops-catch-prop-choice.webp",
               "title": "특별 모드의 사물 선택과 변신",
               "text": ""
-            },
-            {
-              "kind": "text",
-              "title": "마주한 문제 ① 사물 끼임",
-              "text": "작은 사물에서 큰 사물로 바꾸거나 벽·차량·지형 가까이에서 변신할 때, 새 사물의 충돌 범위가 주변 지형과 겹쳐 끼는 문제가 있었습니다. 기존 위치에 모델만 바꾸는 방식으로는 새 크기가 들어갈 공간을 보장할 수 없었습니다."
-            },
-            {
-              "kind": "text",
-              "title": "마주한 문제 ② 엉뚱한 위치로 이동",
-              "text": "끼임을 피하려고 안전 위치를 찾는 과정에서 맵 밖이나 건물 안으로 이동하는 버그도 겪었습니다. 빈 공간을 찾는 것에 더해 원래 위치와의 거리, 높이 차이, 발을 딛을 지면과 배치 금지 영역을 함께 제한해야 했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "끼임 보정 방법",
-              "text": "변신 사물의 콜라이더와 이동용 충돌 형태로 바닥 지지와 주변 겹침을 검사했습니다. 바닥에 얕게 겹친 경우에는 침투 깊이와 바닥 방향을 이용해 제한된 높이만큼 들어 올립니다. 벽·천장과 겹치거나 보정 범위를 넘는 후보는 배치에 사용하지 않습니다."
-            },
-            {
-              "kind": "text",
-              "title": "안전 위치 탐색 방법",
-              "text": "현재 위치를 먼저 검사하고 가까운 후보부터 정해진 반경 안에서 찾도록 했습니다. 수평 이동 거리와 위·아래 보정 폭을 제한하고, 금지 레이어와 겹치는 후보를 제외했습니다. 공중 변신은 별도 경로로 처리해 현재 위치 아래의 지면을 우선 확인합니다."
-            },
-            {
-              "kind": "text",
-              "title": "탐색 실패와 권한 처리",
-              "text": "배치 검증에 실패하면 임의의 좌표로 이동시키지 않습니다. 상태 회복 후 사물 복귀 과정에서도 안전한 위치를 찾지 못하면 사람 상태를 유지하고 재시도합니다. 배치 위치는 StateAuthority에서 결정하고, 원격 플레이어는 전달된 위치와 접지 상태를 반영하도록 했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "구현 결과와 검증 기준",
-              "text": "근처에 배치 가능한 공간이 있을 때만 위치를 확정하고, 불가능한 전환은 실패로 처리하는 기준을 코드에 두었습니다. 이후 검증에서는 사물 크기·경사·좁은 통로·공중 변신을 조합해 끼임 여부와 이동 거리를 기록하고, 맵별 금지 레이어 설정까지 확인하려고 합니다."
             }
-          ]
+          ],
+          "technical": {
+            "projectId": "cops-catch",
+            "problem": "작은 사물에서 큰 사물로 변신할 때 벽·차량·지형에 끼는 문제가 있었습니다. 이를 피하려고 위치를 탐색하는 과정에서는 맵 밖이나 건물 안으로 이동하는 문제도 겪었습니다.",
+            "cause": "기존 좌표에서 모델만 교체하면 새 사물의 부피가 주변 지형과 겹칠 수 있습니다. 충돌이 없는 후보라도 원래 위치와 멀거나 지면·금지 영역 조건이 맞지 않으면 플레이 가능한 위치가 아닙니다.",
+            "solution": "변신 사물의 콜라이더와 이동용 충돌 형태로 바닥 지지·주변 겹침을 검사했습니다. 얕은 바닥 겹침은 제한된 높이만 보정하고, 벽·천장 충돌은 후보에서 제외했습니다. 현재 위치부터 가까운 후보를 탐색하되 수평 거리·상하 보정 폭·금지 레이어를 제한했습니다. 사물 해제 시에도 안전 위치를 검증하고, 후보가 없으면 전환 실패로 처리합니다.",
+            "alternatives": "가장 가까운 빈 좌표로 바로 이동시키는 대신, 공간 검사와 이동 거리 제한을 함께 적용했습니다. 현재 위치에서 해결되지 않으면 최근 안전 위치도 다시 검사하며, 조건을 만족한 좌표만 사용하도록 했습니다. 배치 위치는 StateAuthority에서 결정합니다.",
+            "codes": [
+              "HideAndSeek_Player_RB.Collision.cs"
+            ],
+            "verification": "코드 확인: 아래 메서드는 최대 이동 거리를 전달해 안전 위치를 찾고 금지 영역 검사를 수행합니다. 실패하면 최근 안전 위치를 재검사하며, 두 경로 모두 유효하지 않으면 false를 반환합니다. 임의의 기본 좌표를 성공한 위치로 사용하지 않습니다.",
+            "limits": "배치 가능 여부는 사물의 충돌 형태와 맵의 지면·금지 레이어 설정에 영향을 받습니다. 안전 후보를 찾지 못한 전환은 실패·재시도 경로로 처리하며, 공중 변신은 현재 위치 아래 지면을 확인하는 별도 경로를 사용합니다."
+          }
         },
         {
           "type": "showcase",
@@ -494,8 +470,8 @@ const DEFAULT_DATA = {
       "featureClip": {
         "url": "assets/project-cops-catch-feature40.mp4",
         "poster": "assets/project-cops-catch.png",
-        "title": "핵심 플레이 발췌 · 40초",
-        "description": "제공된 플레이 영상 00:02~00:42 발췌. 별도 네트워크 검증 영상이 아닙니다.",
+        "title": "핵심 플레이 · 40초",
+        "description": "추격·호송으로 이어지는 플레이",
         "duration": "0:40"
       }
     },
@@ -573,28 +549,21 @@ const DEFAULT_DATA = {
               "media": "assets/project-chaos-assassin-combo.webp",
               "title": "어쌔신 기본 공격 콤보",
               "text": ""
-            },
-            {
-              "kind": "text",
-              "title": "내가 맡은 구현",
-              "text": "기본 공격 콤보, 공통 행동 제한과 스킬 입력, 어쌔신·브루트의 전투를 구현했습니다. 공격 입력을 받는 시간과 실제 타격 판정이 실행되는 시간을 구분했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "해결해야 했던 입력 충돌",
-              "text": "공격·이동기·스킬이 겹칠 때 한 행동이 끝났다는 이유로 다른 행동의 이동 제한까지 풀리면 안 됩니다. 콤보 입력 가능 시간과 타격 시점도 별도 기준이 필요했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "적용한 방법",
-              "text": "CharacterActionLock은 행동 종류별 잠금 횟수를 Dictionary로 관리합니다. 하나의 잠금이 해제돼도 다른 제한이 남아 있으면 유지합니다. CharacterCombat에서는 콤보 입력 창과 Animation Event의 공격 생성 시점을 분리하고, StateAuthority에서 공격 판정을 실행했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "구현 결과",
-              "text": "행동 제한이 겹치는 경우와 콤보 입력 타이밍을 서로 분리해 다룰 수 있습니다. AttackData로 공격 범위·피해량·효과를 정의하고, RPC로 공격 애니메이션을 전달해 판정 로직과 표시를 연결했습니다."
             }
-          ]
+          ],
+          "technical": {
+            "projectId": "chaos-arena",
+            "problem": "플레이어 조작과 공통 전투 구조, 어쌔신·브루트 전투를 구현했습니다. 공격·대쉬·스킬이 겹칠 때 한 행동이 끝났다는 이유로 다른 행동의 제한까지 풀리지 않도록 해야 했습니다.",
+            "cause": "단일 이동 가능 값만 켜고 끄면 여러 행동의 제한이 겹치는 상황을 표현하기 어렵습니다. 또한 다음 콤보 입력을 받는 시간과 실제 공격을 생성하는 시점이 다르므로 입력과 타격 처리를 분리할 필요가 있었습니다.",
+            "solution": "CharacterActionLock은 행동 종류별 잠금 횟수를 관리하고, 다른 제한이 남아 있으면 잠금을 유지하도록 구성했습니다. CharacterCombat에서는 콤보 입력 창과 Animation Event의 공격 생성 시점을 분리했습니다. Host/Client 구성에서 입력을 NetworkInputData로 전달하고 공격·피해 상태 변경은 StateAuthority에서 처리했습니다.",
+            "alternatives": "공격 인덱스와 HP처럼 유지할 상태는 Networked 속성으로 복제하고, 공격 애니메이션 등 발생 시 전달할 연출은 RPC로 구분했습니다. 입력을 받은 위치에서 HP를 직접 변경하는 대신 권한을 가진 처리 경로에서 공격과 피해를 반영합니다.",
+            "codes": [
+              "NetworkThirdPersonController.cs",
+              "PlayerCharacter.cs"
+            ],
+            "verification": "코드 확인: 공격 처리 전에 사망·궁극기·대쉬 상태를 검사하고 StateAuthority에서 AttackInput을 호출합니다. 피해 처리에서는 같은 팀 공격을 제외하고 피해 감소율·HP·사망을 반영합니다. 위 영상에서는 어쌔신의 기본 공격 콤보와 이어지는 전투 동작을 볼 수 있습니다.",
+            "limits": "행동 잠금의 해제와 공격 Animation Event는 서로 다른 경로이므로, 행동 중단 시 잠금과 타격 생성 조건을 함께 정리해야 합니다. 입력 전달·판정·연출을 구분해 각 경로의 책임을 추적하도록 구성했습니다."
+          }
         },
         {
           "type": "showcase",
@@ -728,8 +697,8 @@ const DEFAULT_DATA = {
       "featureClip": {
         "url": "assets/project-chaos-arena-feature45.mp4",
         "poster": "assets/project-chaos-arena.png",
-        "title": "공통 전투와 팀전 발췌 · 45초",
-        "description": "제공된 팀 전체 플레이 00:53~01:38 발췌. 마법사 고유 스킬은 팀원 담당이며 지연 검증 영상이 아닙니다.",
+        "title": "공통 전투와 팀전 · 45초",
+        "description": "공통 전투와 캐릭터별 팀전 플레이",
         "duration": "0:45"
       }
     },
@@ -861,18 +830,39 @@ const DEFAULT_DATA = {
               "media": "assets/project-gn-banc-hero-upgrade.webp",
               "title": "영웅 장착과 강화 정보",
               "text": "보유 영웅을 장착하고 현재 능력치·강화 상승 수치·스킬 정보를 확인하도록 구성했습니다. 보상으로 얻은 재화를 다음 편성과 강화 선택으로 연결했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "오프라인 시간으로 보상 계산",
-              "text": "UI_OffLine에서 접속하지 않은 시간과 보상 주기를 기준으로 재화·경험치를 계산합니다. 아이템은 보상 주기마다 추첨한 결과를 종류별로 합산해 목록에 표시했습니다."
-            },
-            {
-              "kind": "text",
-              "title": "수령 버튼에서 데이터 반영",
-              "text": "수령 시 재화·경험치를 더하고 아이템을 인벤토리에 반영한 뒤 메인 UI를 갱신합니다. 계산과 표시, 실제 수령을 나눠 각 단계가 담당하는 데이터를 구분했습니다."
             }
-          ]
+          ],
+          "technical": {
+            "projectId": "gn-banc",
+            "problem": "접속하지 않은 시간을 재화·경험치·아이템 보상으로 바꾸고, 보상창에 표시한 결과를 실제 보유 데이터에 반영하는 흐름을 구현했습니다.",
+            "cause": "경과 시간을 보상으로 환산하는 계산, 목록 표시, 수령 시 데이터 반영은 처리 시점이 다릅니다. 계산값과 실제 지급값이 어긋나지 않도록 각 단계의 역할을 나눠야 했습니다.",
+            "solution": "UI_OffLine에서 접속 전후의 시간 차이와 보상 주기로 재화·경험치를 계산했습니다. 아이템은 보상 주기 수만큼 추첨한 뒤 종류별로 합산해 표시합니다. 수령 시 재화·경험치·인벤토리를 갱신하고 메인 UI에 반영했습니다.",
+            "alternatives": "시간 표시와 보상 계산을 분리하고, 계산·목록 표시·수령을 단계별로 연결했습니다. 진행·캐릭터·아이템 저장은 Firebase_Manager의 별도 비동기 요청으로 처리합니다.",
+            "codes": [
+              "UI_OffLine.cs"
+            ],
+            "ax": true,
+            "verification": "코드 확인: 재화·경험치는 기준값 × 경과 초 ÷ 보상 간격으로 계산하며, 아이템 추첨 횟수는 보상 간격의 정수 몫으로 구합니다. 별도 실험에서는 원본 보상 계산과 24시간 상한 제안을 단위 검사로 비교했습니다. 아래 결과는 원본 게임과 분리한 실험 결과입니다.",
+            "limits": "원본 계산은 기기의 접속·종료 시각을 기준으로 합니다. 시간 상한과 서버 기준 시간 검증은 서로 다른 문제이며, 24시간 상한 제안은 원본 게임에 적용하지 않았습니다. 동일 수령 메서드 반복 호출은 별도 실험에서 방어 보완 대상으로 확인했습니다."
+          }
+        },
+        {
+          "type": "showcase",
+          "title": "같은 오브젝트, 다시 전투로",
+          "layout": "case-study",
+          "blocks": [],
+          "technical": {
+            "projectId": "gn-banc",
+            "problem": "자동 전투에서 반복해서 사용하는 투사체와 피해량 텍스트를 매번 새로 생성하는 대신 재사용하도록 구성했습니다.",
+            "cause": "같은 종류의 오브젝트가 전투 중 계속 나타나고 사라지므로, 사용 중인 객체와 대기 중인 객체를 나누고 반환 시 다음 사용에 필요한 상태를 정리해야 했습니다.",
+            "solution": "Queue에 대기 객체를 보관하고 Get에서 하나를 꺼내 활성화합니다. Return에서는 객체를 큐에 넣고 부모를 돌린 뒤 비활성화합니다. 가져오기·반환 콜백으로 대상별 추가 처리를 연결했습니다.",
+            "alternatives": "사용할 때마다 생성·파괴하는 대신 풀에서 가져와 반환하는 공통 경로를 사용했습니다. 공통 풀은 대여·반환을 맡고, 대상별 처리는 콜백으로 분리했습니다.",
+            "codes": [
+              "PoolManager.cs"
+            ],
+            "verification": "코드 확인: Get은 Dequeue 이후 활성화하고, Return은 Enqueue 이후 비활성화합니다. 두 경로 모두 전달받은 콜백을 호출하므로 대상별 처리를 공통 풀 로직과 분리할 수 있습니다.",
+            "limits": "Get을 호출하기 전에 사용 가능한 객체가 큐에 준비되어 있어야 합니다. 재사용할 객체의 남은 효과·참조는 대상별 반환 처리에서 정리해야 하므로, 풀의 대여·반환 경로와 객체의 초기화 책임을 함께 관리해야 합니다."
+          }
         },
         {
           "type": "features",
@@ -1092,6 +1082,25 @@ const DEFAULT_DATA = {
             "Boss_Skill_Factory|Skill_Data에 맞는 보스 스킬 실행 객체 구성"
           ],
           "note": "일반 라운드 클리어 후에는 준비 상태로, 중간 보스 클리어 후에는 어빌리티 선택으로 전환하며 마지막 라운드는 승리로 종료합니다. 보스는 체력 비율에 따라 페이즈를 바꾸고 스킬 데이터와 실행 구조를 연결했습니다."
+        },
+        {
+          "type": "showcase",
+          "title": "보스 패턴, 순서와 동작을 나눠서",
+          "layout": "case-study",
+          "blocks": [],
+          "technical": {
+            "projectId": "shadow-core-defense",
+            "problem": "보스의 페이즈마다 여러 스킬을 순서대로 실행하고, 스킬별 동작과 패턴 진행을 분리해 관리하는 구조를 구현했습니다.",
+            "cause": "페이즈·실행 순서·대기 시간과 스킬 고유 동작을 한곳에서 처리하면 패턴 구성을 바꿀 때 개별 행동 코드까지 함께 수정하게 됩니다.",
+            "solution": "Boss_AI_Controller가 페이즈의 패턴 데이터를 읽고, Boss_Skill_Factory가 스킬 종류에 맞는 정의를 찾아 실행 객체를 생성합니다. 실행 코루틴을 기다린 뒤 대기 시간을 적용하고 다음 패턴으로 이동합니다. 사망 처리에서는 패턴 중단과 소환 적·보스의 풀 반환을 연결했습니다.",
+            "alternatives": "Controller는 패턴 순서를, Factory와 스킬 정의는 실행 객체 생성을 맡도록 나눴습니다. 기존 스킬의 수치·순서를 조합하는 작업과 새로운 행동 종류를 구현하는 작업의 수정 위치를 구분했습니다.",
+            "codes": [
+              "Boss_AI_Controller.cs",
+              "Boss_Skill_Factory.cs"
+            ],
+            "verification": "코드 확인: Pattern_Loop은 스킬 실행 완료를 기다린 뒤 idle_Time을 적용하고, 마지막 패턴에 도달하면 인덱스를 처음으로 돌립니다. Factory는 캐시에 없는 스킬 종류를 오류로 처리하고, 등록된 정의의 Create_Runtime으로 실행 객체를 생성합니다.",
+            "limits": "새로운 행동 종류에는 런타임·정의·설정 데이터와 Factory 등록이 필요합니다. 실행 이벤트 연결은 스킬 종료 시 해제하며, 보스 사망으로 패턴이 중단되는 경로도 함께 관리합니다."
+          }
         },
         {
           "type": "showcase",
@@ -1594,15 +1603,3 @@ const DEFAULT_DATA = {
   "heroTitle": "Unity 클라이언트 개발자\n김하늘",
   "heroSubtitle": "플레이어 전투 시스템과 게임플레이 흐름을 구현합니다"
 };
-
-const LEGACY_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"1583218773","name":"2390135483","role":"1040825807","desc":"1482511913","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"2501568629","accent":"1270094719","background":"2246735961","radius":"1396752095","soundDefaultOn":"1303515621","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"3442496082","aboutTitle":"274835460","aboutText":"1535186942","aboutDetailTitle":"3000382818","aboutDetailText":"317430974","playPhilosophy":"1147946782","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"455838562","stats":"4038597","contact":"3408017905","skills":"861559939","featuredIndex":"890022063","projectImports":"4008848007","workflow":"2078759746"},"projects":{"GN Banc":{"title":"4286704292","category":"1198326355","summary":"4090865171","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"67184127","status":"3032238145","date":"3509326808","role":"1040825807","period":"3241038203","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"3830711589","links":"237434910","portfolioTemplateVersion":"485174231","sections":"2494321668"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2430184890","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"3166568176","status":"3032238145","date":"3620203929","role":"1040825807","period":"1531712750","team":"539476278","platform":"3391470930","genre":"2935896253","contribution":"759616694","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"3685084477"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"460733248","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"3551138347","status":"3032238145","date":"1587506706","role":"1040825807","period":"3241038203","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"869062192","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"1855838606"},"Cops Catch":{"title":"1047352209","category":"2023393040","summary":"1745222282","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2494848921","status":"1383518713","date":"4291472005","role":"62811942","period":"1383518713","team":"2673981109","platform":"3391470930","genre":"1045934956","contribution":"1400044979","links":"264048505","portfolioTemplateVersion":"334175660","sections":"1602637762"}}};
-
-const REVISION2_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"2190820593","name":"2390135483","role":"1040825807","desc":"2809928382","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"4097114927","accent":"2352555890","background":"2246735961","radius":"1396752095","soundDefaultOn":"184981848","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"662639792","aboutTitle":"839129709","aboutText":"2384357642","aboutDetailTitle":"4101659739","aboutDetailText":"1870873817","playPhilosophy":"1947613349","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"4291472005","stats":"1947613349","contact":"133989338","skills":"2881984805","featuredIndex":"890022063","projectImports":"4008848007","workflow":"1947613349","schemaVersion":"923577301","contentVersion":"3512478723"},"projects":{"CopsCatch":{"title":"28545221","category":"2023393040","summary":"2696509533","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2727651022","status":"1383518713","date":"4291472005","role":"24632564","period":"4291472005","team":"3833824110","platform":"3391470930","genre":"1235059031","contribution":"3807816631","links":"3069953499","portfolioTemplateVersion":"334175660","sections":"1796705981","id":"1689499362","cardRole":"1830753995","lead":"1748146115","motivation":"1191806304"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2225792232","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"4066366218","status":"3032238145","date":"4291472005","role":"3847443067","period":"4291472005","team":"394435255","platform":"3391470930","genre":"2422957583","contribution":"3909051067","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"632633775","id":"3908295913","cardRole":"2808445660"},"GN Banc":{"title":"4286704292","category":"1198326355","summary":"3593132070","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"4220755459","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"1740114195","links":"1882296004","portfolioTemplateVersion":"485174231","sections":"3181819286","id":"1616828965","cardRole":"1860651749"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"3172047777","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"4209980195","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"422358238","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"2509741702","id":"1288850052","cardRole":"3249244832"}}};
-
-const REVISION3_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"2190820593","name":"2390135483","role":"1040825807","desc":"2378251555","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"178686425","accent":"1497532572","background":"2246735961","radius":"1396752095","soundDefaultOn":"184981848","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"3442496082","aboutTitle":"274835460","aboutText":"1535186942","aboutDetailTitle":"3000382818","aboutDetailText":"317430974","playPhilosophy":"1147946782","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"455838562","stats":"1947613349","contact":"133989338","skills":"2881984805","featuredIndex":"890022063","projectImports":"4008848007","workflow":"2078759746","schemaVersion":"906799682","contentVersion":"937057964","heroTitle":"1892743097","heroSubtitle":"1505771673"},"projects":{"CopsCatch":{"title":"28545221","category":"2023393040","summary":"2696509533","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2727651022","status":"1383518713","date":"4291472005","role":"24632564","period":"4291472005","team":"3833824110","platform":"3391470930","genre":"1235059031","contribution":"3807816631","links":"3069953499","portfolioTemplateVersion":"334175660","sections":"3273790012","id":"1689499362","cardRole":"1830753995","lead":"1439654208","motivation":"2249004637","teaser":"1722085330","previewMedia":"3833759922"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2225792232","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"4066366218","status":"3032238145","date":"4291472005","role":"3847443067","period":"4291472005","team":"394435255","platform":"3391470930","genre":"2422957583","contribution":"3839454924","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"1079235220","id":"3908295913","cardRole":"2808445660","motivation":"2868798777","lead":"2257792125","teaser":"79426990","previewMedia":"1194054709"},"GN Banc":{"title":"4286704292","category":"1198326355","summary":"3593132070","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"4220755459","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"1740114195","links":"1882296004","portfolioTemplateVersion":"485174231","sections":"210891810","id":"1616828965","cardRole":"1860651749","motivation":"1803261974","lead":"1908730978","teaser":"2617362431","previewMedia":"2664393179"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"3172047777","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"4209980195","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"422358238","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"712955680","id":"1288850052","cardRole":"3249244832","motivation":"4008373944","lead":"3765894382","teaser":"4073226714","previewMedia":"1298549551"}}};
-
-const REVISION4_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"2190820593","name":"2390135483","role":"1040825807","desc":"2378251555","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"3995337445","accent":"934307345","background":"2246735961","radius":"1396752095","soundDefaultOn":"184981848","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"3442496082","aboutTitle":"3586462213","aboutText":"1535186942","aboutDetailTitle":"1910887340","aboutDetailText":"317430974","playPhilosophy":"1147946782","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"455838562","stats":"1947613349","contact":"133989338","skills":"2881984805","featuredIndex":"890022063","projectImports":"4008848007","workflow":"2078759746","schemaVersion":"822911587","contentVersion":"2560353898","heroTitle":"1892743097","heroSubtitle":"1505771673"},"projects":{"CopsCatch":{"title":"28545221","category":"2023393040","summary":"2696509533","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2727651022","status":"1383518713","date":"4291472005","role":"24632564","period":"4291472005","team":"3833824110","platform":"3391470930","genre":"1235059031","contribution":"3807816631","links":"3069953499","portfolioTemplateVersion":"334175660","sections":"721944003","id":"1689499362","cardRole":"1830753995","lead":"1439654208","motivation":"2249004637","teaser":"1722085330","previewMedia":"3833759922"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2225792232","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"4066366218","status":"3032238145","date":"4291472005","role":"3847443067","period":"4291472005","team":"394435255","platform":"3391470930","genre":"2422957583","contribution":"3839454924","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"1542050301","id":"3908295913","cardRole":"2808445660","motivation":"2868798777","lead":"2257792125","teaser":"79426990","previewMedia":"3774408871"},"GN Banc":{"title":"4286704292","category":"1198326355","summary":"3593132070","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"4220755459","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"1740114195","links":"1882296004","portfolioTemplateVersion":"485174231","sections":"1019809846","id":"1616828965","cardRole":"1860651749","motivation":"1803261974","lead":"1908730978","teaser":"2617362431","previewMedia":"3080946281"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"3172047777","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"4209980195","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"422358238","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"3213562833","id":"1288850052","cardRole":"3249244832","motivation":"4008373944","lead":"3765894382","teaser":"4073226714","previewMedia":"2002767429"}}};
-
-const REVISION5_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"2190820593","name":"2390135483","role":"1040825807","desc":"2378251555","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"3995337445","accent":"934307345","background":"2246735961","radius":"1396752095","soundDefaultOn":"184981848","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"3442496082","aboutTitle":"3586462213","aboutText":"1535186942","aboutDetailTitle":"1910887340","aboutDetailText":"317430974","playPhilosophy":"1147946782","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"455838562","stats":"1947613349","contact":"133989338","skills":"2881984805","featuredIndex":"890022063","projectImports":"4008848007","workflow":"2078759746","schemaVersion":"806133968","contentVersion":"4146538857","heroTitle":"1892743097","heroSubtitle":"1505771673"},"projects":{"CopsCatch":{"title":"28545221","category":"2023393040","summary":"2696509533","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2727651022","status":"1383518713","date":"4291472005","role":"24632564","period":"4291472005","team":"3833824110","platform":"3391470930","genre":"1235059031","contribution":"3807816631","links":"3069953499","portfolioTemplateVersion":"334175660","sections":"2454200223","id":"1689499362","cardRole":"1830753995","lead":"1439654208","motivation":"2249004637","teaser":"1722085330","previewMedia":"3833759922"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2225792232","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"4066366218","status":"3032238145","date":"4291472005","role":"3847443067","period":"4291472005","team":"394435255","platform":"3391470930","genre":"2422957583","contribution":"3839454924","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"2589074270","id":"3908295913","cardRole":"2808445660","motivation":"2868798777","lead":"2257792125","teaser":"79426990","previewMedia":"3774408871"},"GN Banc":{"title":"4286704292","category":"1198326355","summary":"3593132070","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"4220755459","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"1740114195","links":"1882296004","portfolioTemplateVersion":"485174231","sections":"3489464545","id":"1616828965","cardRole":"1860651749","motivation":"1803261974","lead":"1908730978","teaser":"2617362431","previewMedia":"3080946281"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"3172047777","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"4209980195","status":"3032238145","date":"4291472005","role":"2588728659","period":"4291472005","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"422358238","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"1446224793","id":"1288850052","cardRole":"3249244832","motivation":"4008373944","lead":"3765894382","teaser":"4073226714","previewMedia":"2002767429"}}};
-
-const TECHNICAL_REFLECTION_BASELINES = {"cops-catch":{"lessons":"1539031853","roadmap":"623082769"},"chaos-arena":{"lessons":"2366087287","roadmap":"915147866"},"gn-banc":{"lessons":"693289819","roadmap":"16766596"},"shadow-core-defense":{"lessons":"563194034","roadmap":"4201009925"},"golden-apple":{"lessons":"3544458780","roadmap":"3787952306"}};

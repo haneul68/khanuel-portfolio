@@ -64,6 +64,17 @@
 .ax-results>div{padding:16px;background:#102d42;border:1px solid #43647a}
 .ax-results dt{font-size:.8125rem;color:#a8c1d4;line-height:1.7}
 .ax-results dd{font-size:1.15rem;margin:9px 0 0;color:#e0c18b;line-height:1.6}
+.technical-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+.technical-story-step{min-width:0;padding:23px;border:1px solid #405e74;background:linear-gradient(135deg,#142f44,#0b2033)}
+.technical-story-step[data-step="03"],.technical-story-step[data-step="04"],.technical-story-code,.technical-story>.evidence-table,.technical-story>.ax-evidence{grid-column:1/-1}
+.technical-story h4{display:flex;align-items:center;gap:13px;margin:0 0 14px;color:#d0e2ee;font-size:1rem;line-height:1.7}
+.technical-story h4>span{color:#d8bd85;font-size:.75rem;flex:0 0 auto}
+.technical-story p{margin:0;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}
+.technical-story .evidence-code-grid{margin-top:0;min-width:0}
+.technical-story .evidence-code-body>p{margin-bottom:12px}
+.technical-story>.ax-evidence{margin-top:0;padding:0 0 10px}
+.technical-story .evidence-code summary:focus-visible{outline:2px solid #e0c18b;outline-offset:3px}
+@media(max-width:600px){.technical-story{grid-template-columns:minmax(0,1fr);gap:13px}.technical-story-step{padding:18px}.technical-story h4{font-size:.9375rem;gap:10px}}
 .focus-overview :is(a,button):focus-visible,.technical-evidence :is(a,summary,pre,[tabindex]):focus-visible{outline:2px solid #e0c18b;outline-offset:4px}
 @media(max-width:1000px){.evidence-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.focus-projects{grid-template-columns:1fr}#featured .scene-characters{height:330px}}
 @media(max-width:600px){.focus-overview{padding:15px}.focus-switch button{flex:1}.focus-projects{grid-template-columns:1fr}.focus-projects small{font-size:.8125rem}.evidence-flow{grid-template-columns:1fr}.evidence-flow li{display:flex;align-items:center;gap:13px;padding:13px}.evidence-flow li::before{margin:0;flex:0 0 25px}#detailContent .technical-evidence h2{font-size:1.3rem}.evidence-code summary,.evidence-code-body{padding:14px}.evidence-code pre{padding:13px;font-size:12px}.evidence-table th,.evidence-table td{padding:11px 13px}.evidence-actions{align-items:flex-start;flex-direction:column;gap:16px}.tile-contribution{font-size:.625rem}.focus-label span{font-size:.6875rem}}
