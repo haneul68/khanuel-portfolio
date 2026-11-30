@@ -64,6 +64,28 @@
 .ax-results>div{padding:16px;background:#102d42;border:1px solid #43647a}
 .ax-results dt{font-size:.8125rem;color:#a8c1d4;line-height:1.7}
 .ax-results dd{font-size:1.15rem;margin:9px 0 0;color:#e0c18b;line-height:1.6}
+.ax-case{padding:24px!important;border:1px solid #45647b!important;background:#0b2336}
+.ax-case-heading{margin-bottom:15px}
+.ax-case-heading .eyebrow{font-size:.75rem;color:#9cc9df}
+.ax-case-heading h3{margin:10px 0 0;font-size:1.2rem;line-height:1.6;color:#d6e5ef}
+.ax-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:20px 0}
+.ax-role-grid>div{min-width:0;padding:17px;border:1px solid #385a70;background:#112e43}
+.technical-story .ax-case h4{margin-bottom:9px;font-size:.9375rem;color:#ddc491}
+.ax-case p,.ax-conditions li{font-size:.875rem;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere}
+.technical-story .ax-findings-title{margin:23px 0 13px;color:#d6e5ef}
+.ax-findings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ax-findings article{min-width:0;padding:18px;border:1px solid #496a80;background:#142f44}
+.ax-findings article>span{display:block;color:#a8c4d7;font-size:.75rem;line-height:1.7}
+.ax-findings strong{display:block;color:#e3c58d;font-size:1rem;line-height:1.65;margin:10px 0}
+.ax-case .ax-run-summary{margin-top:17px;font-size:.8125rem;color:#abc4d6}
+.ax-case .ax-application{margin-top:15px;padding-top:15px;border-top:1px solid #385a70;color:#c2d9e8}
+.ax-conditions{margin-top:17px;font-size:.8125rem;color:#a8c4d7}
+.ax-conditions summary{cursor:pointer;padding:8px 0;color:#c3dce9}
+.ax-conditions ul{padding-left:20px;margin:10px 0 0}
+.ax-conditions li+li{margin-top:9px}
+.ax-conditions summary:focus-visible{outline:2px solid #e0c18b;outline-offset:3px}
+@media(max-width:760px){.ax-findings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ax-case{padding:18px!important}.ax-role-grid{grid-template-columns:minmax(0,1fr);gap:11px}.ax-case-heading h3{font-size:1.05rem}}
 .technical-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
 .technical-story-step{min-width:0;padding:23px;border:1px solid #405e74;background:linear-gradient(135deg,#142f44,#0b2033)}
 .technical-story-step[data-step="03"],.technical-story-step[data-step="04"],.technical-story-code,.technical-story>.evidence-table,.technical-story>.ax-evidence{grid-column:1/-1}
