@@ -192,7 +192,7 @@ const DEFAULT_DATA = {
         "C#",
         "Photon Fusion"
       ],
-      "status": "개발 중 · STOVE 출시 예정",
+      "status": "개발 중 · Steam·STOVE 출시 예정",
       "date": "2026.06.29 ~ 진행 중",
       "role": "기획 · Unity 클라이언트",
       "period": "2026.06.29 ~ 진행 중",
