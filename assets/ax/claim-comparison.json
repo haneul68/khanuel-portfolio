@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-30",
+  "scope": "Instance-local reward claim state in isolated verification copy; original game unchanged.",
+  "commonPolicy": "Both variants use the 24-hour cap.",
+  "before": {
+    "total": 21,
+    "passed": 14,
+    "failed": 7,
+    "skipped": 0
+  },
+  "after": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "skipped": 0
+  },
+  "sources": {
+    "before": "45f024eeb03abce55dcebbad04296b44cb60c10beec160fec7c5d59d10ab8a72",
+    "after": "cb30a27be870972165da0d6ee03e73079534ad88b114dd9b3ef6ec8b8c2469e4",
+    "tests": "2f62a47e2cd43e66fd264af79dee6c68b522c4561e472585505d1def4b9ec117"
+  },
+  "executionOrder": [
+    "guarded variant",
+    "cap-only variant"
+  ],
+  "testCasesAdded": 5,
+  "limits": [
+    "State lasts for one component instance; reconnect/device persistence is separate.",
+    "Real advertisement SDK cancellation/failure and reusable UI reward initialization require integration design.",
+    "Negative-time and zero-interval characterization cases preserve existing behavior.",
+    "Original game version 6000.0.58f2; tests executed in 6000.3.19f1."
+  ]
+}
