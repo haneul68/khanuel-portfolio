@@ -38,6 +38,14 @@ const PORTFOLIO_EVIDENCE = {
           "url": "https://github.com/Yongwankim1/Chaos-Arena/blob/887072c1ae230e739c5f4395c99e894916064fa6/Assets/02.Scripts/Character/PlayerCharacter.cs#L239-L280",
           "lastAuthor": "haneul68",
           "description": "같은 팀 공격 제외, 피해 감소율 적용, HP 갱신과 사망 처리"
+        },
+        {
+          "name": "AssassinDash.cs",
+          "path": "Assets/02.Scripts/Character/Dash/AssassinDash.cs",
+          "start": 109,
+          "end": 123,
+          "text": "    private float GetAvailableDistance(Vector3 direction)\n    {\n        Vector3 start = transform.position;\n\n        Vector3 p1 = start + _cc.center + Vector3.up * (-_cc.height * 0.5f + _cc.radius);\n\n        Vector3 p2 = start + _cc.center + Vector3.up * (_cc.height * 0.5f - _cc.radius);\n\n        if (Physics.CapsuleCast(p1, p2, _cc.radius, direction, out RaycastHit hit, dashDistance, obstacleMask))\n        {\n            return Mathf.Max(hit.distance - 0.3f, 0f);\n        }\n\n        return dashDistance;\n    }",
+          "description": "캐릭터 부피로 장애물을 검사하고 대쉬 가능 거리 계산"
         }
       ],
       "resources": [
@@ -100,6 +108,14 @@ const PORTFOLIO_EVIDENCE = {
           "text": "    private bool TryResolveSafeTransitionRootPosition(\n        Vector3 desiredRootPosition,\n        out Vector3 safeRootPosition)\n    {\n        if (movement.TryResolveSafeStandingPositionForPropReveal(\n                desiredRootPosition,\n                propTransitionMaximumRelocationDistance,\n                out safeRootPosition)\n            && IsSafeTransitionRootPosition(safeRootPosition))\n        {\n            return true;\n        }\n\n        if (movement.TryGetLastSafeStandingPositionNear(\n                desiredRootPosition,\n                out Vector3 lastSafeRootPosition)\n            && TryResolveAndValidateSafeTransitionCandidate(\n                lastSafeRootPosition,\n                out safeRootPosition))\n        {\n            return true;\n        }\n\n        safeRootPosition = default;\n        return false;\n    }",
           "description": "사물 해제 시 안전 위치 탐색과 후보 검증",
           "lastAuthor": "haneul68"
+        },
+        {
+          "name": "Player_Item_Interactor_RB.cs",
+          "path": "Assets/02.Scripts/KHN/01.Scripts/Player/RB_Test_Code/Player_Item_Interactor_RB.cs",
+          "start": 571,
+          "end": 639,
+          "text": "    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]\n    private void RPC_RequestPickup(NetworkId itemId, RpcInfo rpcInfo = default)\n    {\n        if (!AcceptItemRequest()) return;\n        PlayerRef requestPlayer = Object.InputAuthority;\n\n        if (!CanServerInteract(requestPlayer))\n        {\n            return;\n        }\n\n        if (PickupCooldownTimer.IsRunning && !PickupCooldownTimer.Expired(Runner))\n        {\n            return;\n        }\n\n        if (!Runner.TryFindObject(itemId, out NetworkObject itemObject) || itemObject == null)\n        {\n            return;\n        }\n\n        if (!IsItemInServerRange(itemObject))\n        {\n            return;\n        }\n\n        IInteractable interactable = itemObject.GetComponent<IInteractable>();\n        if (interactable == null)\n        {\n            return;\n        }\n\n        if (interactable.GetType() != InteractionType.Item)\n        {\n            return;\n        }\n\n        if (!CanTeamUseItem(itemObject))\n        {\n            return;\n        }\n\n        if (!interactable.CanInteract(requestPlayer))\n        {\n            return;\n        }\n\n        NetworkObject previousPickupItem = itemHolder.PickupItem;\n        NetworkObject previousHeldItem = itemHolder.HeldItem;\n\n        if (!itemHolder.TryPickup(itemObject))\n        {\n            return;\n        }\n\n        NetworkObject invalidatedPendingItem =\n            playerEntity != null && playerEntity.Team == TeamType.Hybrid\n                ? previousHeldItem\n                : previousPickupItem;\n        if (pendingAnimatedUseItem == invalidatedPendingItem)\n        {\n            ClearPendingAnimatedItemUse();\n        }\n\n        interactable.Interact(requestPlayer);\n        PickupCooldownTimer = pickupCooldownSeconds > 0f\n            ? TickTimer.CreateFromSeconds(Runner, pickupCooldownSeconds)\n            : default;\n    }",
+          "description": "획득 요청의 권한·거리·상호작용 조건과 슬롯 반영"
         }
       ],
       "transitions": [
@@ -169,6 +185,14 @@ const PORTFOLIO_EVIDENCE = {
           "url": "",
           "lastAuthor": "haneul68",
           "description": "대기 중인 오브젝트 재사용과 사용이 끝난 오브젝트 반환"
+        },
+        {
+          "name": "Dungeon_Clear_Panel.cs",
+          "path": "Assets/Scripts/UI/Dungeon_Clear_Panel.cs",
+          "start": 66,
+          "end": 91,
+          "text": "    public void Get_Dungeon_Reward(int value, double reward_Value)\n    {\n        double reward = 0;\n        switch (value)\n        {\n            case 0: // 골드 던전\n                DataManager.m_Data.Money += reward_Value;\n                Debug.Log(\"골드 획득\");\n                break;\n            case 1: // 크리스탈 던전\n                DataManager.m_Data.Dia += reward_Value;\n                Debug.Log(\"다이아 획득\");\n                break;\n            case 2: // 정령의 숲\n                BaseManager.Data_Mng.m_Item_Holder[Reward_Name].Count += (int)reward_Value;\n                Reward_Name = \"\";\n                Debug.Log(\"정령석 획득\");\n                break;\n            case 3: // 불의신전\n                BaseManager.Data_Mng.m_Item_Holder[\"Fire\"].Count += (int)reward_Value;\n                Debug.Log(\"고대 강화석 획득\");\n                break;\n        }\n        Main_UI.instance.TextCheck();\n        Real_Reward_Value = 0;\n    }",
+          "description": "던전 종류별 보상 지급·UI 갱신·계산값 초기화"
         }
       ],
       "resources": [
@@ -218,6 +242,22 @@ const PORTFOLIO_EVIDENCE = {
           "url": "https://github.com/haneul68/Shadow_Core_Defense/blob/293329f32e99aa7fbc07ba8a399bef37fe29043e/Assets/01.Scripts/Skill/Boss_Skill/Boss_Skill_Factory.cs#L83-L94",
           "lastAuthor": "haneul68",
           "description": "스킬 종류에 맞는 정의를 찾아 실행 객체 생성"
+        },
+        {
+          "name": "Round_Manager.cs",
+          "path": "Assets/01.Scripts/Managers/InGame_Managers/Round_Manager.cs",
+          "start": 190,
+          "end": 204,
+          "text": "    private void On_Normal_Clear()\n    {\n        current_Round++;\n        InGame_State_Manager.State_Change(InGame_State.READY);\n    }\n\n    private void On_Boss_Clear()\n    {\n        current_Round++;\n\n        if (Is_Last_Round())\n            Game_Win();\n        else\n            InGame_State_Manager.State_Change(InGame_State.ABILITY_SELECT);\n    }",
+          "description": "일반 라운드와 보스 라운드의 다음 상태 분기"
+        },
+        {
+          "name": "Material_Reward_Filter.cs",
+          "path": "Assets/01.Scripts/End_Game_Result/Material_Reward_Filter.cs",
+          "start": 6,
+          "end": 86,
+          "text": "    public static List<Material_Reward_Data> Filter_By_Inventory_Capacity(List<Material_Reward_Data> rewards)\n    {\n        List<Material_Reward_Data> filtered = new List<Material_Reward_Data>();\n\n        if (rewards == null || rewards.Count == 0)\n        {\n            Debug.Log(\"rewards == null || rewards.Count == 0\");\n            return filtered;\n        }\n        if (Base_Manager.Inventory_Mng == null || Base_Manager.Inventory_Mng.inventory_Logic == null) \n        {\n            Debug.Log(\"Base_Manager.Inventory_Mng == null || Base_Manager.Inventory_Mng.inventory_Logic == null\");\n            return filtered;\n        }\n\n        List<Inventory_Slot> simulated_Slots = Base_Manager.Inventory_Mng.inventory_Logic.Clone_Inventory_Slots(Item_Type.Material);\n\n        if (simulated_Slots == null || simulated_Slots.Count == 0)\n            return filtered;\n\n        for (int i = 0; i < rewards.Count; i++)\n        {\n            Material_Reward_Data reward = rewards[i];\n\n            if (reward == null || reward.item == null) continue;\n            if (reward.amount <= 0) continue;\n\n            int addable_Amount = Simulate_Add_Item(simulated_Slots, reward.item, reward.amount);\n\n            if (addable_Amount <= 0)\n                continue;\n\n            filtered.Add(new Material_Reward_Data(reward.item, addable_Amount));\n        }\n\n        return filtered;\n    }\n\n    private static int Simulate_Add_Item(List<Inventory_Slot> slots, Item_Scriptable item, int amount)\n    {\n        if (slots == null || item == null || amount <= 0)\n            return 0;\n\n        int added = 0;\n        int remaining = amount;\n\n        for (int i = 0; i < slots.Count; i++)\n        {\n            Inventory_Slot slot = slots[i];\n\n            if (slot.item == item && slot.quantity < item.max_Stack)\n            {\n                int canAdd = Mathf.Min(item.max_Stack - slot.quantity, remaining);\n                slot.quantity += canAdd;\n                remaining -= canAdd;\n                added += canAdd;\n\n                if (remaining <= 0)\n                    return added;\n            }\n        }\n\n        for (int i = 0; i < slots.Count; i++)\n        {\n            Inventory_Slot slot = slots[i];\n\n            if (slot.IsEmpty)\n            {\n                int toAdd = Mathf.Min(item.max_Stack, remaining);\n                slot.item = item;\n                slot.quantity = toAdd;\n                remaining -= toAdd;\n                added += toAdd;\n\n                if (remaining <= 0)\n                    return added;\n            }\n        }\n\n        return added;\n    }",
+          "description": "가방 사본에 가상 지급해 수용 가능한 보상 수량 계산"
         }
       ],
       "resources": [],
@@ -225,6 +265,50 @@ const PORTFOLIO_EVIDENCE = {
       "publicRepository": true,
       "repository": "https://github.com/haneul68/Shadow_Core_Defense",
       "authoredCommit": "293329f32e99aa7fbc07ba8a399bef37fe29043e"
+    },
+    "golden-apple": {
+      "code": [
+        {
+          "name": "TurnManager.cs",
+          "path": "Assets/Scripts/TurnManager.cs",
+          "start": 339,
+          "end": 383,
+          "text": "    public void RegisterPlayerAction()\n    {\n        if (isPlayerTurn)\n        {\n            playerActions++;\n            backButtonManager.SetMainButtonsInteractable(true);\n            // 행동버튼 클릭시 메세지 초기화\n            \n            // 텍스트 출력 대기\n            StartCoroutine(WaitForMessageAndReactivateButtons());\n        }\n    }\n    private IEnumerator WaitForMessageAndReactivateButtons()\n    {\n        // 텍스트 표시 대기\n        yield return new WaitUntil(() => !BattleUI.Instance.IsDisplayingMessages);\n\n        // 버튼 활성화\n       // backButtonManager.SetMainButtonsInteractable(true);\n    }\n    private bool AnyPlayersAlive()\n    {\n        if (players == null || players.Count == 0)\n        {\n            Debug.LogError(\"플레이어 리스트가 비어있거나 초기화되지 않았습니다!\");\n            return false;\n        }\n\n        foreach (var player in players)\n        {\n            if (player != null && player.health > 0)\n                return true;\n        }\n        return false;\n    }\n\n    private bool AnyEnemiesAlive()\n    {\n        foreach (var enemy in enemySpawner.ActiveEnemies)\n        {\n            if (enemy.Health > 0)\n                return true;\n        }\n        return false;\n    }",
+          "description": "행동 횟수 등록·메시지 대기·플레이어와 적 생존 판정"
+        },
+        {
+          "name": "BackButtonManager.cs",
+          "path": "Assets/Scripts/ButtonScript/BackButtonManager.cs",
+          "start": 11,
+          "end": 50,
+          "text": "    public void ShowPanel(GameObject panel)\n    {\n        \n\n        if (uiStack.Count > 0)\n        {\n            uiStack.Peek().SetActive(false); // 현재 활성화된 패널 비활성화\n        }\n\n        uiStack.Push(panel);\n        if (uiStack.Count > 0)\n        {\n            // 스택이 0 이 아니면 버튼 비활성화\n            SetMainButtonsInteractable(false);\n        }\n        panel.SetActive(true);\n    }\n\n    // 뒤로가기 버튼 동작\n    public void OnBackButtonClicked()\n    {\n        if (uiStack.Count > 0)\n        {\n            GameObject currentPanel = uiStack.Pop(); // 현재 패널 비활성화\n            currentPanel.SetActive(false);\n\n            if (uiStack.Count > 0)\n            {\n                GameObject previousPanel = uiStack.Peek(); // 이전 패널 활성화\n                previousPanel.SetActive(true);\n\n            }\n            else\n            {\n                // 스택이 비었으면 기본 버튼 활성화\n                attackManager.ClearCharacterButtons();\n                SetMainButtonsInteractable(true); // 버튼 클릭 가능\n            }\n        }\n    }",
+          "description": "선택 패널을 스택에 보관하고 이전 화면 복구"
+        },
+        {
+          "name": "Player.cs",
+          "path": "Assets/Scripts/Player/PlayerData/Player.cs",
+          "start": 305,
+          "end": 363,
+          "text": "    public void RecalculateStats()\n    {\n        // 공격력 관련 버프 및 디버프 합산\n        float totalAttackBuff = 0f;\n        float totalAttackDebuff = 0f;\n\n        // 방어력 관련 버프 및 디버프 합산\n        float totalDefenseBuff = 0f;\n        float totalDefenseDebuff = 0f;\n\n        // 속도 관련 버프 및 디버프 합산\n        float totalSpeedBuff = 0f;\n        float totalSpeedDebuff = 0f;\n\n        // 활성화된 버프 계산\n        foreach (var buff in ActiveBuffs)\n        {\n            if (buff.TargetStat == \"Attack\") // 공격력 버프\n            {\n                totalAttackBuff += buff.Percentage;\n            }\n            else if (buff.TargetStat == \"Defense\") // 방어력 버프\n            {\n                totalDefenseBuff += buff.Percentage;\n            }\n            else if (buff.TargetStat == \"Speed\")\n                totalSpeedBuff += buff.Percentage; // 속력 버프 \n        }\n\n        // 활성화된 디버프 계산\n        foreach (var debuff in ActiveDebuffs)\n        {\n            if (debuff.TargetStat == \"Attack\") // 공격력 디버프\n            {\n                totalAttackDebuff += debuff.Percentage;\n            }\n            else if (debuff.TargetStat == \"Defense\") // 방어력 디버프\n            {\n                totalDefenseDebuff += debuff.Percentage;\n            }\n            else if (debuff.TargetStat == \"Speed\") // 속도\n                totalSpeedDebuff += debuff.Percentage;\n        }\n\n        // 최종 퍼센트 계산\n        float finalAttackPercentage = totalAttackBuff - totalAttackDebuff;\n        float finalDefensePercentage = totalDefenseBuff - totalDefenseDebuff;\n        float finalSpeedPercentage = totalSpeedBuff - totalSpeedDebuff;\n        // 기본 스탯에 최종 퍼센트 적용\n        int totalattack = baseAttack + itemAttack;\n        int totaldefense = baseDefense + itemDefense;\n        int totalspeed = baseSpeed + itemSpeed;\n     \n        attack = Mathf.CeilToInt(totalattack + totalattack * finalAttackPercentage);\n        defense = Mathf.CeilToInt(totaldefense + totaldefense * finalDefensePercentage);\n        speed = Mathf.CeilToInt(totalspeed + totalspeed * finalSpeedPercentage);\n      \n        Debug.Log($\"{playerName}의 능력치가 재계산되었습니다. 공격력: {attack}, 방어력: {defense}, 속도: {speed}, 체력: {maxHealth}\");\n    }",
+          "description": "기본·장비 수치와 활성 버프·디버프로 능력치 재계산"
+        },
+        {
+          "name": "ItemUIManager.cs",
+          "path": "Assets/Scripts/Item/ItemUIManager.cs",
+          "start": 126,
+          "end": 178,
+          "text": "    private void ShowPlayerPanel(Item item)\n    {\n        ClearPlayerButtons();\n        playerPanel.SetActive(true);\n        backButtonManager.ShowPanel(playerPanel); // 뒤로가기 스택에 추가\n\n        foreach (var player in PlayerManager.Instance.players)\n        {\n            bool canSelect = true; // 버튼 활성화 여부\n\n            // 적이 살아있는지 확인\n            if (player.health <= 0) // 체력이 0 이하이면 버튼을 생성하지 않음\n            {\n                continue;\n            }\n\n            // 버프 포션 조건: 이미 해당 버프가 적용 중인 경우 선택 불가\n            if (item.itemType == Item.ItemType.BuffPotion && player.ActiveBuffs.Any(b => b.Name == item.itemName))\n            {\n                canSelect = false;\n            }\n\n            // 힐 포션 조건: 체력이 최대이고 디버프가 없으면 선택 불가\n            if (item.itemType == Item.ItemType.HpPotion && player.health == player.maxHealth && player.ActiveDebuffs.Count == 0)\n            {\n                canSelect = false;\n            }\n\n            // 버튼 생성\n            GameObject button = Instantiate(GetPlayerButtonPrefab(player.playerName), playerPanelParent);\n\n            button.GetComponent<UnityEngine.UI.Button>().interactable = canSelect;\n\n            if (!canSelect)\n            {\n                button.GetComponent<Image>().color = new Color(0.2264151f, 0.2264151f, 0.2264151f);\n            }\n            // 버튼 클릭 이벤트 등록 (활성화된 버튼만)\n            if (canSelect)\n            {\n                button.GetComponent<UnityEngine.UI.Button>().onClick.AddListener(() =>\n                {\n                    button.GetComponent<Image>().color = Color.white;\n                    Button_Sound_Manager.Instance.Play_Button_Sound();\n                    Debug.Log($\"플레이어 {player.playerName} 선택됨\");\n                    ApplyItemToPlayer(item, player);\n                   \n                });\n            }\n\n            activePlayerButtons.Add(button); // 생성된 버튼을 리스트에 추가\n        }\n    }",
+          "description": "생존·회복 필요·버프 중복 조건에 따른 대상 버튼 구성"
+        },
+        {
+          "name": "EnemyBase.cs",
+          "path": "Assets/Scripts/Enemy/EnemyData/EnemyBase.cs",
+          "start": 253,
+          "end": 338,
+          "text": "    public virtual void PerformAction()\n    {\n        if (Skills.Count > 0 && UnityEngine.Random.value < 0.9f)\n        {\n            EnemySkill selectedSkill = Skills[UnityEngine.Random.Range(0, Skills.Count)];\n            // 힐 스킬을 사용할 수 있는지 확인\n            if (!CanUseHeal(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName}은(는) 힐 스킬이지만, 사용할 수 없습니다.\");\n                PerformBasicAttack();  // 힐 스킬을 사용할 수 없다면 기본 공격\n                return;\n            }\n            // 디버프 스킬 조건 검사\n            if (IsDebuffSkill(selectedSkill) && !CanUseSingleDebuffSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName} 디버프가 이미 플레이어에게 적용되어 있습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n\n            // 공격 + 디버프 혼합 스킬 조건 검사\n            if (IsAttackWithDebuffSkill(selectedSkill) && !CanUseSingleDebuffSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName} 디버프가 이미 플레이어에게 적용되어 있습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n\n            // 전체 디버프 스킬 조건 검사\n            if (IsAllDebuffSkill(selectedSkill) && !CanUseAllDebuffSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName} 디버프가 이미 플레이어에게 적용되어 있습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n\n            // 버프 스킬 조건 검사\n            if (IsBuffSkill(selectedSkill) && !CanUseAllBuffSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName} 버프가 이미 아군에게 적용되어 있습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n            //도트 스킬인지 조건 검사\n            if(IsDamageOverTimeSkill(selectedSkill) && !CanUseAllDebuffSkill(selectedSkill)) \n            {\n                Debug.Log($\"{selectedSkill.SkillName} 도트데미지 디버프가 이미 플레이어에게 적용되어 있습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n            \n            if (IsAreaOfEffectSkill(selectedSkill) && !CanUseSlimeExplosion(selectedSkill)) \n            {\n                Debug.Log($\"{selectedSkill.SkillName}을 사용하기엔 체력이 부족합니다.\");\n                PerformBasicAttack();\n                return;\n            }\n            if(IsSpawnSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName}은 사용할 수 없습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n            if (IsPassiveSkill(selectedSkill))\n            {\n                Debug.Log($\"{selectedSkill.SkillName}은 사용할 수 없습니다.\");\n                PerformBasicAttack();\n                return;\n            }\n            // 스킬 사용\n            if (selectedSkill.CanUse())\n            {\n                ApplySkillEffect(selectedSkill);\n                selectedSkill.UseSkill();\n            }\n\n            else\n            {\n                PerformBasicAttack();\n            }\n        }\n        else\n        {\n            PerformBasicAttack();\n        }\n    }",
+          "description": "몬스터 스킬의 사용 조건을 검사하고 기본 공격으로 대체"
+        }
+      ]
     }
   }
 };

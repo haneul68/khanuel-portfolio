@@ -98,6 +98,15 @@
 .technical-story h4{display:flex;align-items:center;gap:13px;margin:0 0 14px;color:#d0e2ee;font-size:1rem;line-height:1.7}
 .technical-story h4>span{color:#d8bd85;font-size:.75rem;flex:0 0 auto}
 .technical-story p{margin:0;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere}
+.technical-reproduction{margin:15px 0 0;padding-left:1.4em;color:#b5cbdc;line-height:1.85}
+.technical-reproduction li+li{margin-top:7px}
+.technical-runtime{grid-column:1/-1;min-width:0;padding:23px;border:1px solid #58798d;background:#102b3e}
+.technical-runtime .evidence-table{margin:18px 0;max-width:100%;overflow:auto}
+.technical-runtime pre{max-width:100%;overflow:auto;padding:17px;border:1px solid #405e74;background:#071a29;line-height:1.8}
+.technical-runtime-change{color:#e0ca9c}
+.technical-story-step[data-step="06"]:has(+.technical-runtime),.technical-runtime~.technical-story-step[data-step="07"]{grid-column:1/-1}
+.technical-runtime .table-scroll-hint{display:none;font-size:.75rem;color:#a8c6da;margin:10px 0 0}
+@media(max-width:700px){.technical-runtime .table-scroll-hint{display:block}.technical-runtime{padding:18px}}
 .technical-story .evidence-code-grid{margin-top:0;min-width:0}
 .technical-story .evidence-code-body>p{margin-bottom:12px}
 .technical-story>.ax-evidence{margin-top:0;padding:0 0 10px}
