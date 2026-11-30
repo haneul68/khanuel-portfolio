@@ -103,7 +103,7 @@ function saveData(data) {
 }
 let DATA = loadData();
 function projectMeta(project) {
-  return [['담당', project.role], ['팀', project.team], ['플랫폼', project.platform], ['개발 기간', project.period], ['구현 범위', project.contribution]].filter(([, value]) => value);
+  return [['담당', project.role], ['상태', project.status], ['팀', project.team], ['플랫폼', project.platform], ['개발 기간', project.period], ['구현 범위', project.contribution]].filter(([, value]) => value);
 }
 function certificateDetail(item) {
   return typeof item === 'object' && item ? { name: item.title || item.name || '', issuer: item.issuer || '', date: item.date || '', desc: item.desc || '' } : { name: String(item || ''), issuer: '', date: '', desc: '' };
@@ -170,7 +170,7 @@ function setMotionPaused(paused) {
   $('motionToggle').setAttribute('aria-pressed', String(paused));
   scheduleCarousel();
 }
-function featuredProject() { return DATA.projects[DATA.featuredIndex] || DATA.projects.find(p => projectId(p) === 'cops-catch') || DATA.projects[0]; }
+function featuredProject() { return DATA.projects.find(p=>projectId(p)===focusProjectIds()[0]) || DATA.projects[DATA.featuredIndex] || DATA.projects[0]; }
 const cleanTitle = value => String(value || '').replace(/[.。]+(?=\s*$)/gm,'');
 const headingHTML = value => escapeHTML(cleanTitle(value));
 function overviewMedia(project) {
@@ -184,7 +184,7 @@ function previewMeta(project) {
     : {label:'실제 플레이', code:'GAMEPLAY'};
 }
 function projectPreviewHTML(project) {
-  const video = project.gameplayVideo;
+  const video = project.featureClip || project.gameplayVideo;
   if (video && isVideoUrl(video.url) && safeMedia(video.url)) {
     return `<video data-gameplay-video src="${escapeHTML(video.url)}" poster="${escapeHTML(safeMedia(video.poster || project.heroImage))}" aria-label="${escapeHTML(project.title)} ${escapeHTML(video.title || '전체 플레이 영상')}" controls playsinline preload="metadata"></video>`;
   }
@@ -263,7 +263,7 @@ function renderSite() {
     });
   }
   $('year').textContent=new Date().getFullYear();
-  initCarousel();initMedia();initGameSystems();
+  renderFocusOverview();initCarousel();initMedia();initGameSystems();
 }
 let carouselOrder=[],carouselIndex=0,carouselTimer=null;
 // Project browsing is manual. Existing motion controls can still cancel timers safely.
@@ -289,8 +289,8 @@ function renderSelectedGame(p,direction=0) {
   const previousOpacity=previous?getComputedStyle(previous).opacity:'1';
   const version=++projectTransitionVersion;
   projectAnimations.forEach(animation=>animation.cancel());projectAnimations=[];
-  const featured=p===featuredProject(),number=String(carouselIndex+1).padStart(2,'0');
-  host.innerHTML=`<article class="project-slide" data-featured="${featured}" role="group" aria-roledescription="슬라이드" aria-label="${carouselIndex+1} / ${carouselOrder.length} ${escapeHTML(p.title)}"><div class="project-playback"><div class="project-media-caption"><span><i class="live-mark" aria-hidden="true"></i> ${previewMeta(p).label}</span><span>${escapeHTML(p.platform || '')} / ${previewMeta(p).code}</span></div><div class="project-screen">${projectPreviewHTML(p)}</div><p class="project-genre">${uiIcon('game')} ${escapeHTML(p.genre || '')}</p></div><div class="project-dossier"><span class="project-stamp${featured?' is-featured':''}">${featured?'★ 대표 게임':'PROJECT / '+number}</span><h3>${headingHTML(p.title)}</h3><p class="project-lead">${escapeHTML(p.lead || p.teaser || '').replace(/\n/g,' ')}</p><div class="project-facts"><span>${uiIcon('network')} ${escapeHTML(p.team || '')}</span><span>${uiIcon('game')} ${escapeHTML(p.platform || '')}</span></div><div class="project-tech">${tagsHTML((p.tags || []).slice(0,3))}<span class="project-role">${uiIcon('code')} ${planningCreditHTML(p)?'기획/개발':'개발'}</span></div><div class="project-work"><span>이 게임에서 맡은 일</span><p>${escapeHTML(p.cardRole || p.contribution || '')}</p></div><a class="project-open" href="${projectHref(p)}" aria-label="${escapeHTML(p.title)} 프로젝트 자세히 보기"><span>프로젝트 자세히</span><b aria-hidden="true">↗</b></a></div></article>`;
+  const featured=isRepresentative(p),number=String(carouselIndex+1).padStart(2,'0');
+  host.innerHTML=`<article class="project-slide" data-featured="${featured}" role="group" aria-roledescription="슬라이드" aria-label="${carouselIndex+1} / ${carouselOrder.length} ${escapeHTML(p.title)}"><div class="project-playback"><div class="project-media-caption"><span><i class="live-mark" aria-hidden="true"></i> ${previewMeta(p).label}</span><span>${escapeHTML(p.platform || '')} / ${previewMeta(p).code}</span></div><div class="project-screen">${projectPreviewHTML(p)}</div><p class="project-genre">${uiIcon('game')} ${escapeHTML(p.genre || '')}${p.featureClip?` · ${escapeHTML(p.featureClip.duration)} 발췌`:''}</p></div><div class="project-dossier"><span class="project-stamp${featured?' is-featured':''}">${featured?'★ 대표 게임':'PROJECT / '+number}</span><h3>${headingHTML(p.title)}</h3><p class="project-lead">${escapeHTML(p.lead || p.teaser || '').replace(/\n/g,' ')}</p><div class="project-facts"><span>${uiIcon('network')} ${escapeHTML(p.team || '')}</span><span>${uiIcon('game')} ${escapeHTML(p.platform || '')}</span></div><div class="project-tech">${tagsHTML((p.tags || []).slice(0,3))}<span class="project-role">${uiIcon('code')} ${planningCreditHTML(p)?'기획/개발':'개발'}</span></div><div class="project-work"><span>이 게임에서 맡은 일</span><p>${escapeHTML(p.cardRole || p.contribution || '')}</p></div><a class="project-open" href="${projectHref(p)}" aria-label="${escapeHTML(p.title)} 프로젝트 자세히 보기"><span>프로젝트 자세히</span><b aria-hidden="true">↗</b></a></div></article>`;
   renderProjectNeighbors();initMedia(host);
   if(previous && direction && !motionPaused) {
     const current=host.firstElementChild,nextHeight=host.offsetHeight;
@@ -519,7 +519,8 @@ function renderLibrary() {
   const previousId=$('featuredGame').dataset.project;
   const results=filterProjects(DATA.projects,libraryFilter,$('projectSearch')?.value || '');
   const featured=featuredProject();
-  carouselOrder=results.includes(featured)?[featured,...results.filter(p=>p!==featured)]:results;
+  const representatives=focusProjectIds().map(id=>results.find(p=>projectId(p)===id)).filter(Boolean);
+  carouselOrder=[...representatives,...results.filter(p=>!representatives.includes(p))];
   carouselIndex=Math.max(0,carouselOrder.findIndex(p=>projectId(p)===previousId));
   $('projectCount').textContent=`${results.length} / ${DATA.projects.length} GAMES`;
   $('libraryEmpty').hidden=!!results.length;

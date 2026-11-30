@@ -3,7 +3,7 @@ const DEFAULT_DATA = {
   "hello": "안녕하세요, 김하늘입니다.",
   "name": "KIM HANEUL",
   "role": "Unity Client Developer",
-  "desc": "누군가와 함께하는 게임을 좋아합니다. 친구와 도전하고, 서로를 구하고, 한 판의 이야기를 나누는 즐거움을 Unity로 만들어 가는 개발자 김하늘입니다.",
+  "desc": "Photon Fusion을 활용한 멀티플레이 전투·상태 동기화와 Android 방치형 RPG의 성장·저장 흐름을 구현했습니다. 대표 프로젝트의 담당 기능과 코드 증빙을 확인해 주세요.",
   "profileAvatar": "assets/profile-portrait.jpg",
   "profileLocation": "Asia/Seoul",
   "profileLanguages": [
@@ -192,10 +192,10 @@ const DEFAULT_DATA = {
         "C#",
         "Photon Fusion"
       ],
-      "status": "출시 예정",
-      "date": "",
+      "status": "개발 중 · STOVE 출시 예정",
+      "date": "2026.06.29 ~ 진행 중",
       "role": "기획 · Unity 클라이언트",
-      "period": "",
+      "period": "2026.06.29 ~ 진행 중",
       "team": "5인 팀",
       "platform": "PC",
       "genre": "3D 멀티플레이 추격 게임",
@@ -206,11 +206,11 @@ const DEFAULT_DATA = {
           "url": "https://store.onstove.com/ko/games/105888"
         },
         {
-          "label": "GitHub",
+          "label": "GitHub · 비공개 저장소",
           "url": "https://github.com/Yongwankim1/CopsCatch",
           "available": false,
           "checkedAt": "2026-09-09",
-          "note": "로그아웃 방문자에게 GitHub 404 표시. 공개 접근을 재확인한 뒤 available을 변경하세요."
+          "note": "로그인 없는 공개 접근 불가. 허용된 본인 작성 코드 일부만 기술 증빙에 표시합니다."
         },
         {
           "label": "플레이 영상",
@@ -277,7 +277,7 @@ const DEFAULT_DATA = {
             {
               "kind": "text",
               "title": "적용한 방법",
-              "text": "Player_Status_Controller_RB의 상태 플래그에서 이동·점프·상호작용 가능 여부를 판단하고, 상태 브리지가 이를 래그돌 상태에 연결합니다. Stunned 또는 Ragdoll이 남아 있으면 기절 상태를 유지하며, Captured·Carried·Jailed 상태는 일반 이동 복구가 덮어쓰지 않도록 했습니다."
+              "text": "Player_Status_Controller_RB는 Stunned·Immobilized·Ragdoll 등 효과 플래그로 이동·점프·상호작용 허용 여부를 판단합니다. 호송 대상 참조와 수감 여부는 별도 컴포넌트에서 관리하며, Player_Jailable_RB는 IJailable 호출을 통해 수감·해제와 플레이어 복구를 연결합니다."
             },
             {
               "kind": "text",
@@ -490,7 +490,14 @@ const DEFAULT_DATA = {
       "lead": "친구를 잡으러 갔다가\n친구를 구하러 가는 게임",
       "motivation": "어릴 때 친구들과 뛰어놀던 경찰과 도둑을 온라인에서도 함께 즐기고 싶었습니다. 도망치고 잡는 재미에 팀원을 구하는 선택을 더하고, 서로 다른 플레이어의 상태와 물리 동작을 네트워크에서 일치시키는 방법을 배우고 싶었습니다.",
       "teaser": "붙잡힌 친구를 구하러 가는 순간까지, 함께하는 추격전",
-      "previewMedia": "assets/project-cops-catch-overview.webp"
+      "previewMedia": "assets/project-cops-catch-overview.webp",
+      "featureClip": {
+        "url": "assets/project-cops-catch-feature40.mp4",
+        "poster": "assets/project-cops-catch.png",
+        "title": "핵심 플레이 발췌 · 40초",
+        "description": "제공된 플레이 영상 00:02~00:42 발췌. 별도 네트워크 검증 영상이 아닙니다.",
+        "duration": "0:40"
+      }
     },
     {
       "title": "Chaos Arena",
@@ -504,14 +511,14 @@ const DEFAULT_DATA = {
         "Photon Fusion",
         "C#"
       ],
-      "status": "제작 기록",
-      "date": "",
+      "status": "개발 기간 종료",
+      "date": "2026.05.28 ~ 2026.06.26",
       "role": "기획 · 플레이어 전투",
-      "period": "",
+      "period": "2026.05.28 ~ 2026.06.26",
       "team": "2인 팀",
       "platform": "PC",
       "genre": "3D 멀티플레이 액션",
-      "contribution": "기획/개발, 플레이어 이동·대쉬·기본 공격과 공통 스킬 구조, 어쌔신·브루트 전투, 멀티플레이 동기화, 라운드 진행, 로비·인게임 기본 UI",
+      "contribution": "기획/개발, 플레이어 이동·대쉬·기본 공격과 공통 스킬 구조, 어쌔신·브루트 전투, 멀티플레이 동기화, 라운드 진행, 로비·인게임 기본 UI · 마법사 고유 스킬 제외",
       "links": [
         {
           "label": "GitHub",
@@ -717,7 +724,14 @@ const DEFAULT_DATA = {
       "motivation": "친구와 각기 다른 캐릭터를 골라 대결하는 액션 게임을 만들어 보고 싶었습니다. 공격과 대쉬가 손에 맞게 이어지는 조작감을 고민하고, 입력·판정·애니메이션을 멀티플레이 환경에서 연결하는 방법을 학습하는 것이 목표였습니다.",
       "lead": "서로 다른 캐릭터\n같은 아레나에서 한 판",
       "teaser": "콤보와 대쉬가 맞물리는 멀티플레이 액션",
-      "previewMedia": "assets/project-chaos-battle-scene.webp"
+      "previewMedia": "assets/project-chaos-battle-scene.webp",
+      "featureClip": {
+        "url": "assets/project-chaos-arena-feature45.mp4",
+        "poster": "assets/project-chaos-arena.png",
+        "title": "공통 전투와 팀전 발췌 · 45초",
+        "description": "제공된 팀 전체 플레이 00:53~01:38 발췌. 마법사 고유 스킬은 팀원 담당이며 지연 검증 영상이 아닙니다.",
+        "duration": "0:45"
+      }
     },
     {
       "title": "GN Banc",
@@ -731,21 +745,21 @@ const DEFAULT_DATA = {
         "C#",
         "Firebase"
       ],
-      "status": "제작 기록",
-      "date": "",
+      "status": "종료 시점 확인 중",
+      "date": "2025.03.10 시작",
       "role": "개인 기획 · 개발",
-      "period": "",
+      "period": "2025.03.10 시작",
       "team": "개인 프로젝트",
       "platform": "Android",
       "genre": "방치형 수집 RPG",
       "contribution": "자동 전투, 던전, 영웅 성장과 보상, 오프라인 보상, UI, Firebase 저장·불러오기",
       "links": [
         {
-          "label": "GitHub",
+          "label": "GitHub · 비공개 저장소",
           "url": "https://github.com/haneul68/GN_Banc_GIT",
           "available": false,
           "checkedAt": "2026-09-09",
-          "note": "로그아웃 방문자에게 GitHub 404 표시. 공개 접근을 재확인한 뒤 available을 변경하세요."
+          "note": "로그인 없는 공개 접근 불가. 허용된 본인 작성 코드 일부만 기술 증빙에 표시합니다."
         },
         {
           "label": "전체 플레이 영상",
@@ -941,10 +955,10 @@ const DEFAULT_DATA = {
         "C#",
         "Object Pooling"
       ],
-      "status": "제작 기록",
-      "date": "",
+      "status": "개발 기간 종료",
+      "date": "2026.04.08 ~ 2026.04.28",
       "role": "개인 기획 · 개발",
-      "period": "",
+      "period": "2026.04.08 ~ 2026.04.28",
       "team": "개인 프로젝트",
       "platform": "PC",
       "genre": "2D Core Defense Action",
@@ -1180,9 +1194,9 @@ const DEFAULT_DATA = {
       "genre": "2D 턴제 RPG · 미연시",
       "team": "6인 팀",
       "platform": "PC",
-      "status": "졸업작품",
-      "date": "2025",
-      "period": "2025년",
+      "status": "졸업작품 개발 기간 종료",
+      "date": "2024.09.30 ~ 2025.06.20",
+      "period": "2024.09.30 ~ 2025.06.20",
       "role": "플레이어 · 전투 시스템",
       "summary": "캐릭터와 스킬, 아이템을 선택하며 몬스터와 맞서는 턴제 RPG 졸업작품입니다. 플레이어 데이터부터 보스전과 전투 UI까지 구현했습니다.",
       "lead": "공격할까, 회복할까?\n다음 한 수를 고르는 전투",
@@ -1209,7 +1223,9 @@ const DEFAULT_DATA = {
       "links": [
         {
           "label": "GitHub · 비공개 저장소",
-          "url": "https://github.com/Yongwankim1/Olympus_Saga_V4"
+          "url": "https://github.com/Yongwankim1/Olympus_Saga_V4",
+          "available": false,
+          "note": "로그인 없는 공개 접근 불가. 허용된 본인 작성 코드 일부만 기술 증빙에 표시합니다."
         },
         {
           "label": "전체 플레이 영상 · 1분 47초",
@@ -1544,7 +1560,7 @@ const DEFAULT_DATA = {
       ]
     }
   ],
-  "featuredIndex": 0,
+  "featuredIndex": 1,
   "projectImports": [
     "chaos-arena",
     "shadow-core-defense",
@@ -1575,8 +1591,8 @@ const DEFAULT_DATA = {
   ],
   "schemaVersion": 6,
   "contentVersion": "2026-10-30-cops-promotion",
-  "heroTitle": "같이 할 사람?\n게임은 제가\n만들게요",
-  "heroSubtitle": "함께 웃고, 다시 모일 게임을 만들고 싶습니다"
+  "heroTitle": "Unity 클라이언트 개발자\n김하늘",
+  "heroSubtitle": "플레이어 전투 시스템과 게임플레이 흐름을 구현합니다"
 };
 
 const LEGACY_FINGERPRINTS = {"profile":{"brand":"2484005349","hello":"1583218773","name":"2390135483","role":"1040825807","desc":"1482511913","profileAvatar":"1045516200","profileLocation":"3104936846","profileLanguages":"3244348347","character":"399434981","theme":"2501568629","accent":"1270094719","background":"2246735961","radius":"1396752095","soundDefaultOn":"1303515621","bgmUrl":"3612720026","profileContentVersion":"856466825","chips":"3442496082","aboutTitle":"274835460","aboutText":"1535186942","aboutDetailTitle":"3000382818","aboutDetailText":"317430974","playPhilosophy":"1147946782","aboutStrengths":"1110647527","awards":"1947613349","education":"2106507601","certificates":"90045221","interests":"887210195","activities":"2788409293","learning":"1649072805","workStyle":"1983847733","aboutGoal":"455838562","stats":"4038597","contact":"3408017905","skills":"861559939","featuredIndex":"890022063","projectImports":"4008848007","workflow":"2078759746"},"projects":{"GN Banc":{"title":"4286704292","category":"1198326355","summary":"4090865171","thumb":"2974567891","heroImage":"2974567891","heroBg":"2974567891","tags":"67184127","status":"3032238145","date":"3509326808","role":"1040825807","period":"3241038203","team":"817756812","platform":"2284939338","genre":"2186651557","contribution":"3830711589","links":"237434910","portfolioTemplateVersion":"485174231","sections":"2494321668"},"Chaos Arena":{"title":"389229398","category":"2023393040","summary":"2430184890","thumb":"1430986046","heroImage":"1430986046","heroBg":"1430986046","tags":"3166568176","status":"3032238145","date":"3620203929","role":"1040825807","period":"1531712750","team":"539476278","platform":"3391470930","genre":"2935896253","contribution":"759616694","links":"4023565573","portfolioTemplateVersion":"518729469","sections":"3685084477"},"Shadow Core Defense":{"title":"3814527330","category":"1198326355","summary":"460733248","thumb":"1946342995","heroImage":"1946342995","heroBg":"1946342995","tags":"3551138347","status":"3032238145","date":"1587506706","role":"1040825807","period":"3241038203","team":"817756812","platform":"3391470930","genre":"2671853306","contribution":"869062192","links":"1479319560","portfolioTemplateVersion":"434841374","sections":"1855838606"},"Cops Catch":{"title":"1047352209","category":"2023393040","summary":"1745222282","thumb":"3917555877","heroImage":"3917555877","heroBg":"3917555877","tags":"2494848921","status":"1383518713","date":"4291472005","role":"62811942","period":"1383518713","team":"2673981109","platform":"3391470930","genre":"1045934956","contribution":"1400044979","links":"264048505","portfolioTemplateVersion":"334175660","sections":"1602637762"}}};

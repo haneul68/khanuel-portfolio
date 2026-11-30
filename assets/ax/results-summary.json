@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-30",
+  "sourceCommit": "f53e518db7a576b3b05b15882018d9c0a3028745",
+  "baselineCommit": "a858dea",
+  "executionEditor": "6000.3.19f1",
+  "originalEditor": "6000.0.58f2",
+  "runner": "Unity CLI 1.1.0 EditMode",
+  "scope": "Isolated unit verification of committed UI_OffLine.cs with test-only collaborators. Original game repository unchanged.",
+  "baseline": {
+    "file": "baseline.xml",
+    "total": 12,
+    "passed": 10,
+    "failed": 2,
+    "skipped": 0,
+    "status": "Failed(Child)"
+  },
+  "proposal": {
+    "file": "max-24h.xml",
+    "total": 16,
+    "passed": 14,
+    "failed": 2,
+    "skipped": 0,
+    "status": "Failed(Child)"
+  },
+  "developerDecisions": [
+    "Use committed source instead of uncommitted working tree",
+    "Maximum recognized offline reward time is 24 hours",
+    "GPT and Codex Pro used during development; exact historical period not verified"
+  ],
+  "pendingHumanReview": [
+    "Fixed test inputs 120 money / 30 experience / 3 seconds and boundary expectations",
+    "Whether to add same-component one-claim guard",
+    "Whether negative time should be clamped to zero",
+    "Whether and how to integrate the proposal into the original game"
+  ],
+  "notRun": [
+    "Firebase save failure and retry integration",
+    "Durable idempotency across reconnect or multiple devices",
+    "Real advertisement SDK callbacks",
+    "Original game build validation",
+    "Device clock or server time manipulation verification"
+  ],
+  "unmeasured": [
+    "Comparable manual baseline time",
+    "Review and rework time",
+    "AI tokens and cost",
+    "Efficiency or speed-up percentage"
+  ]
+}
